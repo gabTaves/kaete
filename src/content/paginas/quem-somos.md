@@ -50,6 +50,7 @@ A Kaeté continua germinando, com raízes no chão e olhos no horizonte.
 - **Novembro de 2025** Ato brincante no [Infâncias em Ocupação Climática](/diario/2025-11-13-infancias-em-ocupacao-climatica/).
 - **Dezembro de 2025** [Vivência de Floresta-Escola no ENARC](/diario/2025-12-09-floresta-escola-no-enarc/).
 - **Junho de 2026** A Kaeté entra no [Mapa de Experiências Inspiradoras](/diario/2026-06-16-mapa-de-experiencias-inspiradoras/) do MEC.
+- **Junho de 2026** Recebemos o [Prêmio Chico Mendes](/diario/2026-06-17-premio-chico-mendes/) da Câmara Municipal de Petrópolis.
 
 ## Como nos organizamos
 
