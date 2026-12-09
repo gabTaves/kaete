@@ -70,7 +70,6 @@ const motivosValores = ['folha', 'borboleta', 'samambaia', 'lupa', 'cogumelo', '
           {fotosQS.map((f) => (
             <figure class="polaroide">
               <div class="quadro"><img src={f.imagem} alt={f.alt} loading="lazy" width="600" height="600" /></div>
-              {f.legenda && <figcaption>{f.legenda}</figcaption>}
             </figure>
           ))}
           {ini.quem_somos_bilhete && <p class="qs-bilhete">{ini.quem_somos_bilhete}</p>}

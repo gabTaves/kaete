@@ -159,7 +159,6 @@ content:
             fields:
               - { name: imagem, label: Foto, type: image }
               - { name: alt, label: Descrição da foto, type: string }
-              - { name: legenda, label: Legenda manuscrita, type: string }
           - { name: vivencias_titulo, label: Título do bloco de vivências, type: string }
           - name: vivencias
             label: Vivências
