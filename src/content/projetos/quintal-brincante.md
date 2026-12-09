@@ -8,7 +8,7 @@ imagem: /images/diario/quintal-pedal.jpg
 imagem_alt: Criança pequena pedala uma bicicleta rosa no quintal
 com_quem: Crianças pequenas e suas famílias
 onde: Quintal do Projeto Sunseed, Petrópolis
-quando: 2022 e 2023, toda semana
+quando: De 2022 a 2023, aos sábados de manhã
 etapas: []
 galeria:
   - imagem: /images/diario/quintal-bicicleta.jpg
@@ -23,9 +23,11 @@ chamada_titulo: ""
 chamada_texto: ""
 ---
 
-O Quintal Brincante reunia, toda semana, crianças pequenas no quintal do Projeto Sunseed para explorar, pedalar, mexer na terra e brincar livremente, com educadores por perto.
+O Quintal Brincante foi uma experiência de aprendizado pelo **livre brincar junto à natureza**. Começou em 2022 e, aos sábados de manhã, reunia crianças pequenas no quintal do Projeto Sunseed, no Duarte da Silveira, para explorar, pedalar, mexer na terra e brincar com educadores por perto.
 
-Ali, o aprendizado vinha do próprio brincar: dividir um brinquedo, esperar a vez, cuidar de uma borboleta machucada ou ler um livro junto com um amigo. Pequenos gestos de empatia e autonomia que nascem do convívio com os outros e com a natureza.
+O objetivo era promover uma **educação integral**, que cuida de todas as dimensões da criança (física, afetiva, social, cultural, cognitiva e ambiental), e fazer isso de forma aberta a todos. Ao mesmo tempo, o projeto acolhia as famílias: pais e mães podiam seguir com o dia sabendo que os filhos estavam sendo cuidados e aprendendo com os valores que a Kaeté acredita.
+
+No dia a dia, o aprendizado vinha do próprio brincar: dividir um brinquedo, esperar a vez, cuidar de uma borboleta machucada, ler um livro junto com um amigo. Pequenos gestos de empatia e autonomia que nascem do convívio com os outros e com o lugar.
 
 ## Relatos no Diário
 
