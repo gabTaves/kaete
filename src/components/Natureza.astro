@@ -1,0 +1,75 @@
+---
+// Pequenos desenhos da mata, inspirados no que aparece no Diário:
+// cogumelos, borboletas, samambaias, araucárias (pinhão), besouros, brotos e lupa.
+type Motivo = 'cogumelo' | 'borboleta' | 'samambaia' | 'pinhao' | 'besouro' | 'broto' | 'lupa' | 'folha';
+interface Props { tipo: Motivo; tamanho?: number; classe?: string; estilo?: string }
+const { tipo, tamanho = 40, classe = '', estilo = '' } = Astro.props;
+const V = '#0F6B34', F = '#5FA36E', L = '#E9822D', T = '#8A5A2B', C = '#FBF6E9';
+---
+<svg class={`natureza ${classe}`} aria-hidden="true" width={tamanho} height={tamanho} viewBox="0 0 100 100" style={estilo} fill="none" stroke-linecap="round" stroke-linejoin="round">
+  {tipo === 'cogumelo' && (
+    <>
+      <path d="M40 88c2-14 2-26 0-36h20c-2 10-2 22 0 36z" fill={C} stroke={T} stroke-width="4" />
+      <path d="M12 54C14 30 32 16 50 16s36 14 38 38c-24 5-52 5-76 0z" fill={L} stroke="#8A3F0F" stroke-width="4" />
+      <circle cx="34" cy="36" r="5" fill={C} /><circle cx="56" cy="28" r="4" fill={C} /><circle cx="68" cy="42" r="5" fill={C} />
+      <path d="M22 92h56" stroke={F} stroke-width="4" />
+    </>
+  )}
+  {tipo === 'borboleta' && (
+    <>
+      <path d="M50 50C40 22 14 14 10 30c-4 16 18 24 40 20z" fill={L} stroke="#8A3F0F" stroke-width="3.5" />
+      <path d="M50 50C60 22 86 14 90 30c4 16-18 24-40 20z" fill={L} stroke="#8A3F0F" stroke-width="3.5" />
+      <path d="M50 52C38 60 24 76 34 82s16-14 16-30zM50 52c12 8 26 24 16 30S50 68 50 52z" fill="#F3B37A" stroke="#8A3F0F" stroke-width="3.5" />
+      <path d="M50 30v40M50 30l-8-12M50 30l8-12" stroke="#2B2B26" stroke-width="3.5" />
+    </>
+  )}
+  {tipo === 'samambaia' && (
+    <>
+      <path d="M50 94C48 64 52 34 64 8" stroke={V} stroke-width="4" />
+      {[18, 30, 42, 54, 66, 78].map((y, i) => (
+        <>
+          <path d={`M${50 + (94 - y) * 0.16} ${y}c-10 -2 -20 2 -${26 - i * 2} 10`} stroke={F} stroke-width="5" />
+          <path d={`M${50 + (94 - y) * 0.16} ${y}c10 -6 18 -6 ${24 - i * 2} 0`} stroke={F} stroke-width="5" />
+        </>
+      ))}
+    </>
+  )}
+  {tipo === 'pinhao' && (
+    <>
+      <path d="M50 92V52" stroke={T} stroke-width="5" />
+      <path d="M50 54C30 54 10 46 8 40c14-4 30 0 42 10 12-10 28-14 42-10-2 6-22 14-42 14z" fill={V} />
+      <path d="M50 40C34 38 20 30 20 24c12-2 22 2 30 10 8-8 18-12 30-10 0 6-14 14-30 16z" fill={F} />
+      <path d="M50 26c-8-2-14-8-12-14 6 0 10 4 12 8 2-4 6-8 12-8 2 6-4 12-12 14z" fill={V} />
+    </>
+  )}
+  {tipo === 'besouro' && (
+    <>
+      <path d="M30 40l-14-6M30 56H12M32 70l-14 8M70 40l14-6M70 56h18M68 70l14 8M42 22l-6-10M58 22l6-10" stroke="#2B2B26" stroke-width="3.5" />
+      <ellipse cx="50" cy="56" rx="22" ry="28" fill="#2F6FA8" stroke="#1D3F63" stroke-width="3.5" />
+      <path d="M50 30v54" stroke="#1D3F63" stroke-width="3" />
+      <circle cx="50" cy="26" r="10" fill="#1D3F63" />
+      <circle cx="42" cy="48" r="3" fill="#9CC7EA" /><circle cx="58" cy="62" r="3" fill="#9CC7EA" />
+    </>
+  )}
+  {tipo === 'broto' && (
+    <>
+      <path d="M50 90V46" stroke={V} stroke-width="5" />
+      <path d="M50 58C50 36 34 24 14 26c0 20 16 32 36 32z" fill={F} stroke={V} stroke-width="3.5" />
+      <path d="M50 48C50 28 64 14 86 14c0 22-16 34-36 34z" fill={F} stroke={V} stroke-width="3.5" />
+      <path d="M26 92c8-6 40-6 48 0" stroke={T} stroke-width="5" />
+    </>
+  )}
+  {tipo === 'lupa' && (
+    <>
+      <circle cx="42" cy="42" r="26" fill="#E3EFDF" stroke={V} stroke-width="6" />
+      <path d="M62 62l24 24" stroke={T} stroke-width="10" />
+      <path d="M42 54V34M42 42l-8-6M42 46l8-6" stroke={F} stroke-width="4" />
+    </>
+  )}
+  {tipo === 'folha' && (
+    <>
+      <path d="M50 95C20 70 15 35 50 5c35 30 30 65 0 90z" fill={F} />
+      <path d="M50 92V12M50 40l-14-10M50 55l16-12M50 70l-16-10" stroke={V} stroke-width="2.5" />
+    </>
+  )}
+</svg>

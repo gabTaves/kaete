@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 // 1. Troca links que começam com "/" por links relativos em cada página,
 //    para o site funcionar na raiz do domínio ou numa subpasta (ex.: XAMPP).
 // 2. Faz os links externos abrirem em uma nova aba.
+// 3. Gera o sitemap.xml.
 const linksRelativos = () => ({
   name: 'links-relativos',
   hooks: {
@@ -17,7 +18,14 @@ const linksRelativos = () => ({
         const p = join(d, e.name);
         return e.isDirectory() ? listar(p) : [p];
       }))).flat();
-      for (const arquivo of (await listar(raiz)).filter((f) => f.endsWith('.html'))) {
+      const paginas = (await listar(raiz)).filter((f) => f.endsWith('.html'));
+      // 3. Gera o sitemap.xml para os buscadores.
+      const urls = paginas.filter((f) => !f.endsWith('404.html')).map((f) => {
+        const caminho = relative(raiz, dirname(f)).split(sep).join('/');
+        return `https://kaete.eco.br/${caminho ? caminho + '/' : ''}`;
+      }).sort();
+      await writeFile(join(raiz, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+      for (const arquivo of paginas) {
         let html = await readFile(arquivo, 'utf8');
         html = html.replace(/<a\s([^>]*?)href="(https?:\/\/[^"]+)"([^>]*)>/g, (tag, antes, url, depois) => {
           if (url.startsWith('https://kaete.eco.br') || /\starget=/.test(antes + depois)) return tag;

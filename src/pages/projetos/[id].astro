@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Folha from '../../components/Folha.astro';
 import Onda from '../../components/Onda.astro';
+import Natureza from '../../components/Natureza.astro';
 
 export async function getStaticPaths() {
   const projetos = await getCollection('projetos');
@@ -15,7 +16,7 @@ const fatos = [['com quem', d.com_quem], ['onde', d.onde], ['quando', d.quando]]
 ---
 <Base titulo={d.title} descricao={d.resumo} imagem={d.imagem || undefined}>
   <section class="conteiner abertura" style="padding-top:8px">
-    <Folha tamanho={130} estilo="left:-70px;top:-24px;transform:rotate(-20deg);opacity:.55" />
+    
     <div style="position:relative;z-index:2">
       <p class="migalhas"><a href="/">Início</a> / <a href="/projetos/">Projetos</a> / {d.title}</p>
       {d.nota && <p class="nota">{d.nota}</p>}
@@ -24,7 +25,8 @@ const fatos = [['com quem', d.com_quem], ['onde', d.onde], ['quando', d.quando]]
     </div>
     <div class="foto">
       {d.imagem && <div class="mancha mancha-3" style="width:100%;height:100%"><img src={d.imagem} alt={d.imagem_alt} width="1400" height="1050" fetchpriority="high" /></div>}
-      <Folha cor="laranja" tamanho={90} estilo="right:0;top:-20px;transform:rotate(30deg)" />
+      <Folha cor="laranja" tamanho={80} estilo="right:4px;top:-12px;transform:rotate(30deg)" />
+      <Natureza tipo="cogumelo" tamanho={70} classe="enfeite" estilo="left:-8px;bottom:-12px;transform:rotate(-8deg)" />
     </div>
   </section>
 

@@ -43,11 +43,12 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--verde); text-underline-offset: 3px; }
 a:hover { color: var(--verde-escuro); }
-h1, h2, h3 { font-family: var(--titulo); font-weight: 600; color: var(--verde); line-height: 1.1; margin: 0 0 .5em; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 600; color: var(--verde); line-height: 1.1; margin: 0 0 .5em; text-wrap: balance; overflow-wrap: break-word; hyphens: manual; }
 h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); }
 h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
 h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
-p { margin: 0 0 1em; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+.nota { text-wrap: balance; }
 :focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; border-radius: 6px; }
 
 .pular { position: absolute; left: -999px; top: 8px; background: var(--verde); color: var(--creme); padding: 10px 16px; z-index: 50; border-radius: 12px; }
@@ -133,7 +134,7 @@ html { scroll-padding-top: 90px; }
 @media (max-width: 860px) { .abertura { grid-template-columns: 1fr; gap: 32px; } .abertura .foto { order: -1; aspect-ratio: 1 / .85; } }
 
 /* Linhas alternadas */
-.linha { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-bottom: 64px; }
+.linha { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-bottom: 40px; }
 .linha:nth-child(even) .linha-foto { order: 2; }
 .linha-foto { aspect-ratio: 4 / 3; }
 .selo { display: inline-block; font-size: .85rem; font-weight: 700; background: var(--folha-clara); color: var(--verde); padding: 3px 12px; border-radius: 40px; margin-bottom: 8px; }
@@ -179,8 +180,8 @@ html { scroll-padding-top: 90px; }
 
 /* Pílulas */
 .pilulas { display: flex; flex-wrap: wrap; gap: 16px; }
-.pilula { flex: 1 1 220px; padding: 22px 30px; background: var(--folha-clara); border-radius: var(--mancha-2); }
-.pilula:nth-child(2) { background: var(--terra-clara); border-radius: var(--mancha-3); }
+.pilula { flex: 1 1 220px; padding: 22px 28px; background: var(--folha-clara); border-radius: 28px 46px 32px 52px / 38px 28px 48px 30px; }
+.pilula:nth-child(2) { background: var(--terra-clara); border-radius: 46px 30px 50px 28px / 30px 44px 30px 46px; }
 .pilula .rotulo { font-family: var(--mao); font-size: 1.45rem; color: var(--terra); line-height: 1; }
 .pilula .valor { font-weight: 700; margin-top: 4px; }
 
@@ -208,9 +209,9 @@ html { scroll-padding-top: 90px; }
 .migalhas a { color: var(--cinza); }
 
 /* PIX */
-.pix { background: var(--verde); color: var(--creme); padding: 40px 32px; border-radius: 46% 54% 42% 58% / 10% 9% 12% 10%; }
+.pix { background: var(--verde); color: var(--creme); padding: 40px 32px; border-radius: var(--bloco); }
 .pix h2 { color: var(--creme); }
-.pix .cartao { background: var(--creme); color: var(--carvao); padding: 24px 20px; border-radius: 40% 60% 48% 52% / 10% 12% 10% 12%; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.pix .cartao { background: var(--creme); color: var(--carvao); padding: 24px 20px; border-radius: 28px 46px 32px 52px / 38px 28px 48px 30px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
 .pix .chave { font-family: var(--titulo); font-weight: 600; font-size: 1.7rem; color: var(--verde); letter-spacing: .02em; }
 .pix .qr { width: 180px; height: 180px; background: #fff; display: flex; align-items: center; justify-content: center; }
 .pix button { font: inherit; font-weight: 700; border: 0; cursor: pointer; min-height: 48px; }
@@ -228,7 +229,7 @@ html { scroll-padding-top: 90px; }
 .rodape .linha-final { border-top: 1px solid rgba(227,239,223,.18); padding: 16px 24px 24px; font-size: .88rem; opacity: .85; }
 @media (max-width: 760px) { .rodape .grade { grid-template-columns: 1fr; } }
 
-.vazio { background: var(--folha-clara); padding: 28px 32px; border-radius: var(--mancha-2); }
+.vazio { background: var(--folha-clara); padding: 24px 28px; border-radius: 28px 46px 32px 52px / 38px 28px 48px 30px; }
 .sem-foto { width: 60%; opacity: .5; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
@@ -260,3 +261,27 @@ html { scroll-padding-top: 90px; }
 .prosa ol { padding-left: 1.4em; }
 .prosa ol li { margin-bottom: .7em; }
 .prosa ol li::marker { color: var(--folha); font-weight: 700; }
+
+/* Elementos da mata */
+.natureza { display: inline-block; flex: none; vertical-align: middle; }
+.enfeite { position: absolute; pointer-events: none; z-index: 1; }
+.balanca { animation: balanca 6s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes balanca { 0%, 100% { rotate: -4deg; } 50% { rotate: 5deg; } }
+@media (prefers-reduced-motion: reduce) { .balanca { animation: none; } }
+.divisor-trilha { position: relative; max-width: var(--largura); margin: 8px auto; padding: 0 24px; height: 60px; display: flex; align-items: center; justify-content: space-around; }
+.divisor-trilha > svg { position: absolute; inset: 0 24px; width: calc(100% - 48px); height: 100%; }
+.divisor-trilha span { position: relative; background: var(--papel); padding: 4px 8px; border-radius: 50%; }
+.divisor-trilha span:nth-child(3) { transform: translateY(-8px) rotate(-8deg); }
+.divisor-trilha span:nth-child(4) { transform: translateY(6px) rotate(10deg); }
+.sementes .icone { background: var(--creme); width: 48px; height: 48px; }
+.bloco-vivencias { background: var(--terra-clara); border-radius: var(--bloco); padding: 56px 48px; position: relative; }
+.bloco-vivencias .enfeite { right: 28px; top: -26px; }
+@media (max-width: 700px) {
+  .conteiner[style*="padding:56px 48px"], .bloco-vivencias { padding: 40px 24px !important; border-radius: 32px 56px 36px 60px / 44px 32px 56px 36px !important; }
+  .secao { padding-block: 44px; }
+  .enfeite.so-largo { display: none; }
+  h1 { font-size: clamp(2.1rem, 9vw, 2.6rem); }
+  .nota { font-size: 1.6rem; }
+}
+.faixa-agenda { background: var(--folha-clara); border-radius: var(--bloco); max-width: 1240px; margin: 0 auto; }
+@media (max-width: 1280px) { .faixa-agenda { margin-inline: 16px; } }

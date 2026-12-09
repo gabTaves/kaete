@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Folha from '../components/Folha.astro';
+import Natureza from '../components/Natureza.astro';
 import { dataCurta, dataLonga, hojeUTC } from '../lib/datas';
 import site from '../data/site.json';
 const hoje = hojeUTC();
@@ -12,7 +12,7 @@ const comTexto = await Promise.all(proximas.map(async (a) => ({ a, Content: (awa
 ---
 <Base titulo="Agenda" descricao="Próximas trilhas, encontros e atividades da Kaeté Educadora.">
   <section class="conteiner cabeca-pagina">
-    <Folha tamanho={120} estilo="right:4%;top:0;transform:rotate(25deg);opacity:.85" />
+    <Natureza tipo="pinhao" tamanho={80} classe="enfeite so-largo" estilo="right:6%;top:4px" />
     <p class="nota">vem caminhar com a gente</p>
     <h1>Agenda</h1>
     <p style="font-size:1.2rem;max-width:620px">Trilhas, encontros e vivências abertas a famílias, escolas e a quem quiser chegar.</p>

@@ -1,0 +1,10 @@
+---
+// Divisor de seções: uma trilha pontilhada que atravessa a página, com algo da mata no caminho.
+import Natureza from './Natureza.astro';
+interface Props { motivos?: any[] }
+const { motivos = ['broto', 'cogumelo', 'borboleta'] } = Astro.props;
+---
+<div class="divisor-trilha" aria-hidden="true">
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 34C140 10 260 54 420 32S700 8 860 30s250 24 340 0" stroke="#8A5A2B" stroke-opacity=".45" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"></path></svg>
+  {motivos.map((m) => <span><Natureza tipo={m} tamanho={34} /></span>)}
+</div>

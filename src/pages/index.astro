@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Folha from '../components/Folha.astro';
 import Onda from '../components/Onda.astro';
+import Natureza from '../components/Natureza.astro';
+import Trilha from '../components/Trilha.astro';
 import site from '../data/site.json';
 import { dataCurta, dataLonga, hojeUTC } from '../lib/datas';
 
@@ -14,9 +16,9 @@ const ini = site.inicio;
 ---
 <Base>
   <section class="conteiner abertura">
-    <Folha tamanho={130} estilo="left:-70px;top:-30px;transform:rotate(-24deg);opacity:.6" />
-    <div style="position:relative;z-index:2">
+        <div style="position:relative;z-index:2">
       <p class="nota">{ini.nota}</p>
+      <Natureza tipo="borboleta" tamanho={56} classe="enfeite balanca so-largo" estilo="right:4%;top:-10px" />
       <h1>{ini.titulo}</h1>
       <p class="texto">{ini.texto}</p>
       <div class="acoes">
@@ -26,7 +28,8 @@ const ini = site.inicio;
     </div>
     <div class="foto">
       <div class="mancha" style="width:100%;height:100%"><img src={ini.imagem} alt={ini.imagem_alt} width="1050" height="1400" fetchpriority="high" style="object-position:30% 60%" /></div>
-      <Folha cor="laranja" tamanho={100} estilo="right:-6px;bottom:-14px;transform:rotate(35deg)" />
+      <Folha cor="laranja" tamanho={90} estilo="right:4px;bottom:-10px;transform:rotate(35deg)" />
+      <Natureza tipo="samambaia" tamanho={110} classe="enfeite" estilo="left:-18px;bottom:-24px;transform:rotate(-18deg)" />
     </div>
   </section>
 
@@ -58,19 +61,22 @@ const ini = site.inicio;
   </section>
 
 
-  <section class="secao" style="padding-top:0">
-    <div class="conteiner" style="background:var(--terra-clara);border-radius:46% 54% 50% 50% / 14% 12% 16% 12%;padding:56px 48px">
+  <Trilha motivos={['cogumelo', 'broto', 'besouro']} />
+
+  <section class="secao" style="padding-top:16px">
+    <div class="conteiner bloco-vivencias">
+      <Natureza tipo="pinhao" tamanho={64} classe="enfeite so-largo" />
       <p class="nota">na mata, toda semana</p>
       <h2 style="margin-bottom:28px">{ini.vivencias_titulo}</h2>
       <ul class="sementes">
-        {ini.vivencias.map((v) => (
-          <li><span class="icone"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 100 100"><path d="M50 95C20 70 15 35 50 5c35 30 30 65 0 90z" fill="#5FA36E"></path></svg></span><div><strong>{v.nome}</strong><span>{v.descricao}</span></div></li>
+        {ini.vivencias.map((v, i) => (
+          <li><span class="icone"><Natureza tipo={(['lupa', 'broto', 'samambaia', 'cogumelo'] as const)[i % 4]} tamanho={30} /></span><div><strong>{v.nome}</strong><span>{v.descricao}</span></div></li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="secao" style="background:var(--folha-clara);border-radius:var(--bloco);max-width:1240px;margin:0 auto">
+  <section class="secao faixa-agenda">
     <div class="conteiner" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:start">
       <div>
         <p class="nota">vem caminhar com a gente</p>
@@ -94,6 +100,8 @@ const ini = site.inicio;
       </div>
     </div>
   </section>
+
+  <Trilha motivos={['borboleta', 'samambaia', 'cogumelo']} />
 
   <section class="secao conteiner">
     <p class="nota centro">o que anda acontecendo</p>

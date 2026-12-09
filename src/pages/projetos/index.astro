@@ -1,14 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Folha from '../../components/Folha.astro';
+import Natureza from '../../components/Natureza.astro';
 const todos = (await getCollection('projetos')).sort((a, b) => a.data.ordem - b.data.ordem);
 const ativos = todos.filter((p) => p.data.status === 'em andamento');
 const realizados = todos.filter((p) => p.data.status === 'realizado');
 ---
 <Base titulo="Projetos" descricao="Os projetos de educação ambiental da Kaeté Educadora em Petrópolis.">
   <section class="conteiner cabeca-pagina">
-    <Folha tamanho={120} estilo="right:4%;top:0;transform:rotate(25deg);opacity:.85" />
+    <Natureza tipo="samambaia" tamanho={96} classe="enfeite so-largo" estilo="right:6%;top:0;transform:rotate(14deg)" />
     <p class="nota">o que estamos plantando</p>
     <h1>Projetos</h1>
     <p style="font-size:1.2rem;max-width:620px">Projetos que levam crianças, famílias e educadores para aprender com a floresta.</p>

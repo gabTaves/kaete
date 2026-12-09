@@ -1,7 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Folha from './Folha.astro';
+import Natureza from './Natureza.astro';
 interface Props { id: string; icones?: boolean }
 const { id } = Astro.props;
 const pagina = await getEntry('paginas', id);
@@ -11,7 +11,7 @@ const d = pagina.data;
 ---
 <Base titulo={d.title} descricao={d.intro || undefined} imagem={d.imagem || undefined}>
   <section class="conteiner cabeca-pagina" style={d.imagem ? 'display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:center' : ''}>
-    <Folha tamanho={120} estilo="left:-70px;top:-24px;transform:rotate(-20deg);opacity:.55" />
+    <Natureza tipo="samambaia" tamanho={90} classe="enfeite so-largo" estilo="right:2%;top:-6px;transform:rotate(16deg);opacity:.9" />
     <div style="position:relative;z-index:2">
       {d.nota && <p class="nota">{d.nota}</p>}
       <h1>{d.title}</h1>
@@ -25,8 +25,8 @@ const d = pagina.data;
       <div class="conteiner" style="background:var(--folha-clara);border-radius:var(--bloco);padding:56px 48px">
         {d.itens_titulo && <h2 style="margin-bottom:28px">{d.itens_titulo}</h2>}
         <ul class="sementes">
-          {d.itens.map((i) => (
-            <li><span class="icone"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 100 100"><path d="M50 95C20 70 15 35 50 5c35 30 30 65 0 90z" fill="#0F6B34"></path></svg></span><div><strong>{i.nome}</strong><span>{i.descricao}</span></div></li>
+          {d.itens.map((i, n) => (
+            <li><span class="icone"><Natureza tipo={(['broto', 'cogumelo', 'samambaia', 'borboleta', 'pinhao', 'besouro', 'lupa'] as const)[n % 7]} tamanho={30} /></span><div><strong>{i.nome}</strong><span>{i.descricao}</span></div></li>
           ))}
         </ul>
       </div>

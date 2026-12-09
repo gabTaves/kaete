@@ -3,8 +3,22 @@ import '../styles/global.css';
 import site from '../data/site.json';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
-interface Props { titulo?: string; descricao?: string; imagem?: string; semBarra?: boolean }
-const { titulo, descricao = site.descricao, imagem = site.inicio.imagem, semBarra = false } = Astro.props;
+interface Props { titulo?: string; descricao?: string; imagem?: string; imagemAlt?: string; semBarra?: boolean; tipo?: 'website' | 'article'; publicado?: Date; jsonld?: Record<string, unknown> }
+const { titulo, descricao = site.descricao, imagem = site.inicio.imagem, imagemAlt = '', semBarra = false, tipo = 'website', publicado, jsonld } = Astro.props;
+const organizacao = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: site.nome,
+  legalName: site.nome_legal,
+  url: Astro.site?.toString(),
+  logo: new URL('/images/simbolo-verde.png', Astro.site).toString(),
+  email: site.email,
+  taxID: site.cnpj,
+  description: site.descricao,
+  address: { '@type': 'PostalAddress', streetAddress: 'Rua Carlos von Montfort, 326', addressLocality: 'Petrópolis', addressRegion: 'RJ', addressCountry: 'BR' },
+  sameAs: [`https://www.instagram.com/${site.instagram}/`],
+};
+const dados = Astro.url.pathname === '/' ? organizacao : jsonld;
 const tituloCompleto = titulo ? `${titulo} · ${site.nome}` : `${site.nome} · Educação ambiental em Petrópolis`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL(imagem, Astro.site);
@@ -20,12 +34,18 @@ const og = new URL(imagem, Astro.site);
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0F6B34" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content={site.nome} />
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descricao} />
     <meta property="og:image" content={og} />
+    {imagemAlt && <meta property="og:image:alt" content={imagemAlt} />}
+    {publicado && <meta property="article:published_time" content={publicado.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    {dados && <script type="application/ld+json" set:html={JSON.stringify(dados)} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />

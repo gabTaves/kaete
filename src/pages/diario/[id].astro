@@ -10,7 +10,12 @@ const { p } = Astro.props;
 const { Content } = await render(p);
 const d = p.data;
 ---
-<Base titulo={d.title} descricao={d.resumo || undefined} imagem={d.imagem || undefined}>
+<Base titulo={d.title} descricao={d.resumo || undefined} imagem={d.imagem || undefined} imagemAlt={d.imagem_alt} tipo="article" publicado={d.date} jsonld={{
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.resumo, datePublished: d.date.toISOString(),
+  image: d.imagem ? new URL(d.imagem, Astro.site).toString() : undefined,
+  author: { '@type': 'Organization', name: 'Kaeté Educadora' }, publisher: { '@type': 'Organization', name: 'Kaeté Educadora' },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+}}>
   <article class="estreito" style="padding-top:16px;padding-bottom:40px">
     <p class="migalhas"><a href="/">Início</a> / <a href="/diario/">Diário</a></p>
     <p class="nota">{dataLonga(d.date)}</p>
