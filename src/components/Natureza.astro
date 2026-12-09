@@ -1,7 +1,7 @@
 ---
 // Pequenos desenhos da mata, inspirados no que aparece no Diário:
 // cogumelos, borboletas, samambaias, araucárias (pinhão), besouros, brotos e lupa.
-type Motivo = 'cogumelo' | 'borboleta' | 'samambaia' | 'pinhao' | 'besouro' | 'broto' | 'lupa' | 'folha';
+type Motivo = 'cogumelo' | 'borboleta' | 'samambaia' | 'pinhao' | 'besouro' | 'broto' | 'lupa' | 'folha' | 'coracao';
 interface Props { tipo: Motivo; tamanho?: number; classe?: string; estilo?: string }
 const { tipo, tamanho = 40, classe = '', estilo = '' } = Astro.props;
 const V = '#0F6B34', F = '#5FA36E', L = '#E9822D', T = '#8A5A2B', C = '#FBF6E9';
@@ -64,6 +64,13 @@ const V = '#0F6B34', F = '#5FA36E', L = '#E9822D', T = '#8A5A2B', C = '#FBF6E9';
       <circle cx="42" cy="42" r="26" fill="#E3EFDF" stroke={V} stroke-width="6" />
       <path d="M62 62l24 24" stroke={T} stroke-width="10" />
       <path d="M42 54V34M42 42l-8-6M42 46l8-6" stroke={F} stroke-width="4" />
+    </>
+  )}
+  {tipo === 'coracao' && (
+    <>
+      <path d="M50 88C30 70 8 56 10 34c2-16 22-22 34-8 3 3 5 7 6 10" fill="#E9822D" stroke="#8A3F0F" stroke-width="3.5" />
+      <path d="M50 88c20-18 42-32 40-54-2-16-22-22-34-8-3 3-5 7-6 10" fill="#5FA36E" stroke="#0F6B34" stroke-width="3.5" />
+      <path d="M50 36v52M50 54l-12-8M50 66l12-8" stroke="#FBF6E9" stroke-width="3" />
     </>
   )}
   {tipo === 'folha' && (

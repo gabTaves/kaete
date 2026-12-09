@@ -26,7 +26,7 @@ const d = pagina.data;
         {d.itens_titulo && <h2 style="margin-bottom:28px">{d.itens_titulo}</h2>}
         <ul class="sementes">
           {d.itens.map((i, n) => (
-            <li><span class="icone"><Natureza tipo={(['broto', 'cogumelo', 'samambaia', 'borboleta', 'pinhao', 'besouro', 'lupa'] as const)[n % 7]} tamanho={30} /></span><div><strong>{i.nome}</strong><span>{i.descricao}</span></div></li>
+            <li><span class="icone"><Natureza tipo={(['broto', 'cogumelo', 'samambaia', 'borboleta', 'lupa', 'coracao', 'pinhao', 'besouro'] as const)[n % 8]} tamanho={30} /></span><div><strong>{i.nome}</strong><span>{i.descricao}</span></div></li>
           ))}
         </ul>
       </div>
