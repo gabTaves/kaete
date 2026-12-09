@@ -22,4 +22,4 @@ No sábado, 30 de setembro, aconteceu o 1º Festival Folclórico do Bonfim, em P
 
 Também teve feira com produtos locais e uma exposição de fotos em que o Movimento dos Pequenos Agricultores (MPA) mostrou o processo de transição agroecológica no território.
 
-O festival foi realizado pela Rede Bonfim + Verde, pelo MPA, pela Kaeté e pelo Parque Nacional da Serra dos Órgãos, com apoio da AUÁ. Fotos de @brenspinosa (MPA).
+O festival foi realizado pela Rede Bonfim + Verde, pelo MPA, pela Kaeté e pelo Parque Nacional da Serra dos Órgãos, com apoio da AUÁ. Fotos de [@brenspinosa](https://www.instagram.com/brenspinosa/) (MPA).

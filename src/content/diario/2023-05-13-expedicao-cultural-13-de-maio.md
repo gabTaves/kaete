@@ -22,4 +22,4 @@ No sábado, 13 de maio, ocupamos a rua para discutir a data e seus significados.
 
 Petrópolis nunca foi apenas da colonização alemã ou europeia. Caminhando pela Avenida Koeller, falamos sobre os casarões e o uso da mão de obra escravizada na construção civil e no serviço doméstico. Na Praça da Liberdade, recebemos o Quilombo da Boa Esperança para uma conversa sobre o que veio depois da abolição, a luta e a memória quilombola.
 
-Foi uma tarde de encontros e trocas, desmistificando o passado da cidade. Texto original de @brunorodrigue.z.
+Foi uma tarde de encontros e trocas, desmistificando o passado da cidade. Texto original de [@brunorodrigue.z](https://www.instagram.com/brunorodrigue.z/).

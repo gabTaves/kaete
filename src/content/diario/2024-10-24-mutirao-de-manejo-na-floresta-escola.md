@@ -11,4 +11,4 @@ Nem o tempo chuvoso nos impediu de arregaçar as mangas no mutirão de manejo da
 
 O dia começou com uma conversa com Daniel, chefe do grupo de escoteiros de Petrópolis, sobre educação ao ar livre e o nosso papel como guardiões da natureza. Depois, na trilha de entrada, limpamos e alargamos o caminho e fizemos um degrau para reduzir o risco de escorregões. Na área da praça, retiramos plantas de mata secundária que tinham invadido o espaço, além de galhos e espinhos que atrapalhavam as brincadeiras.
 
-O mutirão também marcou a estreia oficial da educadora Ellen (@ellendaluz) como integrante do nosso coletivo.
+O mutirão também marcou a estreia oficial da educadora Ellen ([@ellendaluz](https://www.instagram.com/ellendaluz/)) como integrante do nosso coletivo.
