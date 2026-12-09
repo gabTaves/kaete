@@ -91,13 +91,13 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .cabecalho.rolou .conteiner { padding-top: 8px; padding-bottom: 8px; }
 .cabecalho .conteiner, .marca img { transition: padding .2s ease, width .2s ease; }
 .cabecalho.rolou .marca .marca-simbolo { width: 40px; }
-.cabecalho.rolou .marca .marca-palavra { width: 100px; }
+.cabecalho.rolou .marca .marca-palavra { width: 66px; }
 html { scroll-padding-top: 90px; }
 .cabecalho .conteiner { display: flex; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
-.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.marca { display: flex; align-items: center; gap: 8px; text-decoration: none; }
 .marca img { height: auto; }
-.marca .marca-simbolo { width: 48px; }
-.marca .marca-palavra { width: 118px; }
+.marca .marca-simbolo { width: 52px; }
+.marca .marca-palavra { width: 82px; }
 .menu { margin-left: auto; }
 .menu ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; align-items: center; }
 .menu a { display: block; text-decoration: none; color: var(--carvao); font-weight: 700; font-size: .95rem; padding: 10px 12px; border-radius: var(--botao); }
