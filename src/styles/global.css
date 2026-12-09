@@ -396,3 +396,5 @@ a.ic-email::before { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 @media (max-width: 960px) { .sementes[data-n="7"] li { flex-basis: calc((100% - 28px) / 2); } }
 @media (max-width: 560px) { .sementes[data-n="7"] li { flex-basis: 100%; } }
 .conteiner:has(> .sementes[data-n="7"]) > h2 { text-align: center; }
+@media (max-width: 640px) { .parceiros { gap: 10px; } .parceiros .nota { flex-basis: 100%; } .parceiro { min-width: 0; min-height: 44px; padding: 6px 14px; font-size: .85rem; } }
+@media (max-width: 700px) { body:has(.barra-apoie) .rodape { padding-bottom: 84px; } }

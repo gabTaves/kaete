@@ -15,9 +15,9 @@ itens:
   - nome: Imaginação
     descricao: Criar imagens novas combinando ideias.
   - nome: Curiosidade
-    descricao: Estar presente, observar, experimentar.
+    descricao: Observar, experimentar, brincar.
   - nome: Afeto
-    descricao: O movimento da alma em busca do que a alimenta.
+    descricao: "O movimento da alma na busca do objeto de sua fome."
 ---
 
 Kaeté quer dizer "mata verdadeira" em tupi. Somos professores, pedagogos, ambientalistas, pesquisadores, artistas, famílias, estudantes e voluntários com um objetivo em comum: integrar de verdade educação e natureza.
@@ -34,7 +34,7 @@ Que todo indivíduo floresça em contato vivo com a natureza, em comunidades pro
 
 ## Como tudo começou
 
-A Kaeté nasceu do encontro entre sonhos, escutas e a vontade de transformar a relação entre educação e natureza. Em dezembro de 2020, um grupo de educadores, artistas e mobilizadores sociais se reuniu pela primeira vez para dar forma a um desejo coletivo: criar uma escola enraizada na floresta, com práticas pedagógicas vivas, conectadas ao território e à ancestralidade.
+A Kaeté nasceu durante a pandemia, do encontro entre educadores inquietos com os rumos de uma educação mediada por telas. Foi um encontro de sonhos, escutas e vontade de transformar a relação entre educação e natureza. Em dezembro de 2020, um grupo de educadores, artistas e mobilizadores sociais se reuniu pela primeira vez para dar forma a um desejo coletivo: criar uma escola enraizada na floresta, com práticas pedagógicas vivas, conectadas ao território e à ancestralidade.
 
 Inspirados pelo Dragon Dreaming, por escolas transformadoras do Brasil e do mundo e pela filosofia africana Ubuntu, começamos a desenhar não só um projeto educacional, mas uma rede de cuidado, escuta e construção conjunta. Nossas reuniões sempre equilibraram as questões práticas, como a criação da associação, com conversas sobre o que realmente importa: a relação que queremos cultivar entre pessoas, comunidade e ambiente.
 
