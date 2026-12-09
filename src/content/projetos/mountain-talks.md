@@ -4,11 +4,11 @@ nota: papo de montanha, em inglês
 resumo: Caminhadas semanais pelas montanhas de Petrópolis para praticar conversação em inglês, juntando idioma, natureza, saúde e convivência.
 status: em andamento
 ordem: 3
-imagem: /images/mirante.jpg
-imagem_alt: Grupo no alto de um morro olhando o vale e as montanhas de Petrópolis
+imagem: /images/mountain-talks.jpg
+imagem_alt: "Cartaz do Mountain Talks: grupo de adultos no alto de uma montanha ao pôr do sol, com os logos do Medite na Montanha e da Kaeté"
 com_quem: Pessoas de todas as idades (menores de idade acompanhados de um responsável)
 onde: Trilhas de Petrópolis, como Alto da Serra, Quitandinha, Caxambu, Bingen, Itaipava e Centro
-quando: Quintas-feiras, das 8h às 12h, e um sábado ou domingo por mês
+quando: Trilhas sociais uma vez por mês, divulgadas na Agenda
 etapas: []
 galeria: []
 chamada_titulo: Quer caminhar e conversar em inglês com a gente?
@@ -21,7 +21,7 @@ A ideia foi ganhando fama e mais gente foi chegando: guias que querem melhorar n
 
 ## Como funciona
 
-As caminhadas são **gratuitas** e abertas a moradores e visitantes de qualquer idade ou experiência. Cada saída é conduzida por um guia de turismo credenciado e um professor de inglês, em grupos pequenos. Além da conversa em inglês, o passeio tem meditação, lanche saudável e coleta de lixo pelo caminho.
+Hoje o projeto acontece como **trilhas sociais uma vez por mês**. As caminhadas são **gratuitas** e abertas a moradores e visitantes de qualquer idade ou experiência. Cada saída é conduzida por um guia de turismo credenciado e um professor de inglês, em grupos pequenos. Além da conversa em inglês, o passeio tem meditação, lanche saudável e coleta de lixo pelo caminho.
 
 São cerca de 15 roteiros, dos mais leves aos mais puxados: Morro do Cortiço, Pedra do Retiro, Pico do Cavalo, Tapera do Morin, Castelinho, Torres do Morin, Morro da Onça, Pedra do Quitandinha, Alto Ventania, Pedra de Itaipava, Janela do Bonfim, Pico do Tinguá, Morro do Bonet e outros.
 
