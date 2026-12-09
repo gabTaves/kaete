@@ -26,7 +26,11 @@ Atuamos como uma comunidade de aprendizagem que conecta escolas, famílias e ter
 
 ## Nossa missão
 
-Promover processos de aprendizagem acessíveis que integrem comunidades e seus territórios, aliando o resgate de saberes ancestrais a uma pedagogia humanizada, para gerar conexões entre as pessoas e a natureza.
+Promover processos de aprendizagem acessíveis que integrem comunidades e seus territórios, aliando o resgate de saberes ancestrais a uma pedagogia humanizada para regenerar conexões entre indivíduos e Natureza.
+
+## Nossa visão
+
+Que todo indivíduo floresça em contato vivo com a natureza, em comunidades profundamente integradas aos seus territórios.
 
 ## Como tudo começou
 
@@ -54,4 +58,14 @@ A Kaeté continua germinando, com raízes no chão e olhos no horizonte.
 
 ## Como nos organizamos
 
-Somos uma associação civil com Assembleia Geral, Diretoria e Conselho Fiscal. O trabalho do dia a dia acontece em núcleos, como o Pedagógico e o de Comunicação. Quem compartilha nossa filosofia e quer contribuir é bem-vindo: [veja como participar](/apoie/).
+Somos uma associação civil. A **Assembleia Geral** reúne associados e associadas e elege a **Diretoria**, formada por Presidência, Tesouraria e Conselho Fiscal.
+
+O dia a dia é cuidado por uma **Coordenação Geral**, que articula cinco núcleos:
+
+- **Executivo**: planeja e acompanha as ações.
+- **Administrativo-Financeiro**: cuida das contas, documentos e prestação de contas.
+- **Projetos**: cria, escreve e acompanha os projetos.
+- **Desenvolvimento Institucional**: cultiva parcerias e caminhos para a associação crescer.
+- **Comunicação**: conta nossas histórias nas redes e no site.
+
+Quem compartilha nossa filosofia e quer contribuir é bem-vindo: [fale com a gente](#contato).

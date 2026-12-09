@@ -22,5 +22,29 @@ const ano = new Date().getFullYear();
       {site.mostrar_apoie && <div><a href="/apoie/">Apoie pelo PIX</a></div>}
     </div>
   </div>
+  <div class="conteiner contato-form" id="contato">
+    <form id="form-contato">
+      <strong class="titulo-form">Fale com a gente</strong>
+      <div class="campos">
+        <label>Nome<input name="nome" required /></label>
+        <label>Assunto
+          <select name="assunto">
+            <option>Parceria</option><option>Quero participar</option><option>Trilha para meu grupo</option><option>Outro assunto</option>
+          </select>
+        </label>
+      </div>
+      <label>Mensagem<textarea name="mensagem" rows="4" required></textarea></label>
+      <button class="botao botao-creme" type="submit">Enviar mensagem</button>
+      <small>O envio abre o seu programa de e-mail com a mensagem pronta.</small>
+    </form>
+  </div>
+  <script define:vars={{ email: site.email }}>
+    document.getElementById('form-contato').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const corpo = `${f.mensagem.value}\n\n${f.nome.value}`;
+      location.href = `mailto:${email}?subject=${encodeURIComponent('[Site] ' + f.assunto.value)}&body=${encodeURIComponent(corpo)}`;
+    });
+  </script>
   <div class="conteiner linha-final">{site.nome_legal} · CNPJ {site.cnpj} · {ano}</div>
 </footer>
