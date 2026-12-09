@@ -285,6 +285,25 @@ html { scroll-padding-top: 90px; }
 }
 .faixa-agenda { background: var(--folha-clara); border-radius: var(--bloco); max-width: 1240px; margin: 0 auto; }
 @media (max-width: 1280px) { .faixa-agenda { margin-inline: 16px; } }
+.faixa-agenda { scroll-margin-top: 90px; }
+.agenda-topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
+.agenda-topo h2 { margin: 0; }
+.carrossel-setas { display: flex; gap: 10px; }
+.carrossel-setas .seta { width: 48px; height: 48px; border: 0; cursor: pointer; font-size: 1.8rem; line-height: 1; color: #fff; background: var(--verde); border-radius: var(--botao); transition: transform .2s, background .2s; }
+.carrossel-setas .seta:hover { background: var(--verde-escuro); transform: rotate(-4deg) scale(1.05); }
+.agenda-aviso { margin: 0 0 18px; color: var(--cinza); }
+.carrossel { list-style: none; margin: 0 -8px; padding: 8px 8px 18px; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--folha) transparent; }
+.evento { flex: 0 0 min(300px, 82%); scroll-snap-align: start; background: var(--creme); border-radius: 26px 40px 30px 44px / 34px 26px 40px 28px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 18px rgba(43,43,38,.08); }
+.evento:nth-child(even) { border-radius: 40px 26px 44px 30px / 26px 38px 28px 40px; }
+.evento img { width: 100%; height: 170px; object-fit: cover; }
+.evento-corpo { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.evento-corpo h3 { font-size: 1.2rem; margin: 0 0 2px; }
+.evento-corpo .detalhe { margin: 0; font-size: .95rem; color: var(--cinza); }
+.evento-data { font-family: var(--mao); font-size: 1.35rem; color: var(--laranja); line-height: 1; }
+.evento.passou .evento-data { color: var(--terra); }
+.evento.passou img { filter: saturate(.75); }
+.evento-texto { margin: 6px 0 10px; font-size: .98rem; }
+.evento-corpo .botao, .evento-corpo .link-seta { margin-top: auto; align-self: flex-start; }
 
 /* Cartão de resumo na linha do tempo */
 .cartao-diario { position: absolute; left: 28px; top: calc(100% - 10px); z-index: 15; width: min(380px, calc(100vw - 64px)); display: flex; gap: 14px; background: #fff; padding: 14px; box-shadow: 0 10px 30px rgba(43,43,38,.2); border-radius: 22px 34px 26px 38px / 30px 22px 36px 24px; font-size: .95rem; line-height: 1.45; animation: surgir .15s ease-out; }

@@ -53,6 +53,9 @@ content:
       - { name: local, label: Local, type: string }
       - { name: publico, label: Para quem, type: string }
       - { name: inscricao, label: Link de inscrição (ex. Google Forms), type: string }
+      - { name: imagem, label: Foto do card, type: image }
+      - { name: imagem_alt, label: Descrição da foto (acessibilidade), type: string }
+      - { name: diario, label: "Post do Diário sobre a atividade (opcional, depois que acontecer)", type: reference, options: { collection: diario, value: "{path}", label: "{title}" } }
       - { name: rascunho, label: Rascunho (não publicar ainda), type: boolean, default: false }
       - { name: body, label: Descrição, type: rich-text }
 

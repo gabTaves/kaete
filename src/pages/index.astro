@@ -10,7 +10,11 @@ import { dataCurta, dataLonga, hojeUTC } from '../lib/datas';
 
 const projetos = (await getCollection('projetos', (p) => p.data.status === 'em andamento')).sort((a, b) => a.data.ordem - b.data.ordem);
 const hoje = hojeUTC();
-const agenda = (await getCollection('agenda', (a) => !a.data.rascunho && a.data.date >= hoje)).sort((a, b) => +a.data.date - +b.data.date).slice(0, 3);
+const todasAgenda = await getCollection('agenda', (a) => !a.data.rascunho);
+const proximas = todasAgenda.filter((a) => a.data.date >= hoje).sort((a, b) => +a.data.date - +b.data.date);
+const passadas = todasAgenda.filter((a) => a.data.date < hoje).sort((a, b) => +b.data.date - +a.data.date);
+const agenda = [...proximas.map((a) => ({ a, passou: false })), ...passadas.map((a) => ({ a, passou: true }))];
+const idDiario = (v: string) => v.split('/').pop()!.replace(/\.md$/, '');
 const diario = (await getCollection('diario', (d) => !d.data.rascunho)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const ini = site.inicio;
 ---
@@ -76,30 +80,53 @@ const ini = site.inicio;
     </div>
   </section>
 
-  <section class="secao faixa-agenda">
-    <div class="conteiner" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:start">
-      <div>
-        <p class="nota">vem caminhar com a gente</p>
-        <h2>Próximas atividades</h2>
-        <a class="link-seta" href="/agenda/">Ver a agenda completa</a>
-      </div>
-      <div>
-        {agenda.length > 0 ? (
-          <ol class="trilha">
-            {agenda.map((a) => (
-              <li>
-                <div class="data">{dataCurta(a.data.date)}</div>
-                <h3>{a.data.title}</h3>
-                <p class="detalhe">{[a.data.local, a.data.horario].filter(Boolean).join(' · ')}</p>
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <p class="vazio" style="background:var(--creme)">Novas atividades em breve. Acompanhe pelo <a href={`https://www.instagram.com/${site.instagram}/`}>Instagram @{site.instagram}</a>.</p>
+  <section class="secao faixa-agenda" id="agenda">
+    <div class="conteiner">
+      <div class="agenda-topo">
+        <div>
+          <p class="nota">vem caminhar com a gente</p>
+          <h2>Agenda</h2>
+        </div>
+        {agenda.length > 1 && (
+          <div class="carrossel-setas">
+            <button type="button" class="seta" data-dir="-1" aria-label="Atividades anteriores">‹</button>
+            <button type="button" class="seta" data-dir="1" aria-label="Próximas atividades">›</button>
+          </div>
         )}
       </div>
+      {proximas.length === 0 && (
+        <p class="agenda-aviso">Novas atividades em breve. Acompanhe pelo <a href={`https://www.instagram.com/${site.instagram}/`}>Instagram @{site.instagram}</a>.{passadas.length > 0 && ' Enquanto isso, veja o que já rolou:'}</p>
+      )}
+      {agenda.length > 0 && (
+        <ul class="carrossel" tabindex="0" aria-label="Atividades da agenda">
+          {agenda.map(({ a, passou }) => (
+            <li class:list={['evento', { passou }]}>
+              {a.data.imagem && <img src={a.data.imagem} alt={a.data.imagem_alt} loading="lazy" width="400" height="260" />}
+              <div class="evento-corpo">
+                <span class="evento-data">{passou ? 'já aconteceu · ' : ''}{dataCurta(a.data.date)} {a.data.date.getUTCFullYear()}</span>
+                <h3>{a.data.title}</h3>
+                <p class="detalhe">{[a.data.horario, a.data.local].filter(Boolean).join(' · ')}</p>
+                {a.data.publico && <p class="detalhe">{a.data.publico}</p>}
+                <p class="evento-texto">{a.body?.trim()}</p>
+                {!passou && a.data.inscricao && <a class="botao botao-laranja" href={a.data.inscricao}>Quero participar</a>}
+                {passou && a.data.diario && <a class="link-seta" href={`/diario/${idDiario(a.data.diario)}/`}>Ler no Diário</a>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   </section>
+  <script>
+    document.querySelectorAll('.faixa-agenda').forEach((sec) => {
+      const lista = sec.querySelector<HTMLElement>('.carrossel');
+      if (!lista) return;
+      sec.querySelectorAll<HTMLButtonElement>('.seta').forEach((b) => b.addEventListener('click', () => {
+        const passo = (lista.querySelector<HTMLElement>('.evento')?.offsetWidth ?? 300) + 20;
+        lista.scrollBy({ left: passo * Number(b.dataset.dir), behavior: 'smooth' });
+      }));
+    });
+  </script>
 
   <Trilha motivos={['borboleta', 'samambaia', 'cogumelo']} />
 

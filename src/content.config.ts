@@ -47,6 +47,9 @@ const agenda = defineCollection({
     local: z.string().optional().default(''),
     publico: z.string().optional().default(''),
     inscricao: z.string().optional().default(''),
+    imagem: z.string().optional().default(''),
+    imagem_alt: z.string().optional().default(''),
+    diario: z.string().optional().default(''),
     rascunho: z.boolean().optional().default(false),
   }),
 });
