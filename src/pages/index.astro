@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Folha from '../components/Folha.astro';
 import Onda from '../components/Onda.astro';
@@ -19,6 +19,12 @@ const diario = (await getCollection('diario', (d) => !d.data.rascunho)).sort((a,
 const totalDiario = (await getCollection('diario', (d) => !d.data.rascunho)).length;
 const [destaque, ...outros] = diario;
 const ini = site.inicio;
+// Valores e missão vêm da página Quem somos (uma fonte só, editável no CMS)
+const quemSomos = await getEntry('paginas', 'quem-somos');
+const valores = quemSomos?.data.itens ?? [];
+const missao = quemSomos?.body?.match(/## Nossa missão\s+([^\n]+)/)?.[1]?.trim() ?? '';
+const fotosQS = (ini.quem_somos_fotos ?? []).filter((f) => f.imagem).slice(0, 3);
+const motivosValores = ['folha', 'borboleta', 'samambaia', 'lupa', 'cogumelo', 'coracao'] as const;
 ---
 <Base>
   <section class="conteiner abertura">
@@ -41,12 +47,48 @@ const ini = site.inicio;
   </section>
 
   <Onda lado="cima" />
-  <section class="faixa-verde">
-    <div class="estreito centro" style="padding-top:32px;padding-bottom:48px">
-      <p class="nota nota-clara">quem somos</p>
-      <h2>{ini.quem_somos}</h2>
-      <a class="link-seta" href="/quem-somos/">Conheça nossa história</a>
+  <section class="faixa-verde quem-home">
+    <div class="conteiner qs-grade">
+      <div class="qs-texto">
+        <p class="nota nota-clara">quem somos</p>
+        <h2>{ini.quem_somos}</h2>
+        {ini.quem_somos_texto && <p class="qs-intro">{ini.quem_somos_texto}</p>}
+        {valores.length > 0 && (
+          <>
+            <p class="nota nota-clara qs-sub">o que nos move</p>
+            <ul class="qs-valores">
+              {valores.map((v, i) => (
+                <li title={v.descricao}><Natureza tipo={motivosValores[i % motivosValores.length]} tamanho={26} />{v.nome}</li>
+              ))}
+            </ul>
+          </>
+        )}
+        <a class="botao botao-creme" href="/quem-somos/">Conheça nossa história</a>
+      </div>
+      {fotosQS.length > 0 && (
+        <div class="qs-fotos">
+          {fotosQS.map((f) => (
+            <figure class="polaroide">
+              <div class="quadro"><img src={f.imagem} alt={f.alt} loading="lazy" width="600" height="600" /></div>
+            </figure>
+          ))}
+          {ini.quem_somos_bilhete && <p class="qs-bilhete">{ini.quem_somos_bilhete}</p>}
+          <Natureza tipo="borboleta" tamanho={54} classe="enfeite balanca qs-borboleta" />
+        </div>
+      )}
     </div>
+    {missao && (
+      <div class="qs-missao">
+        <div class="qs-missao-cartao">
+          <div class="qs-missao-desenho"><Natureza tipo="broto" tamanho={78} /></div>
+          <div>
+            <p class="nota">nossa missão</p>
+            <blockquote>{missao}</blockquote>
+          </div>
+          <Folha cor="verde" tamanho={70} estilo="right:-14px;top:-30px;transform:rotate(25deg)" />
+        </div>
+      </div>
+    )}
   </section>
   <Onda lado="baixo" />
 
