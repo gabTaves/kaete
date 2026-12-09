@@ -19,8 +19,8 @@ const linksRelativos = () => ({
         return e.isDirectory() ? listar(p) : [p];
       }))).flat();
       const config = JSON.parse(await readFile(new URL('./src/data/site.json', import.meta.url), 'utf8'));
-      // Apoie e Transparência só aparecem enquanto o site está em construção (em /novo).
-      const ocultas = config.em_construcao ? [] : ['apoie', 'transparencia'];
+      // Páginas que podem ser ocultadas no CMS (chaves "Mostrar página ...").
+      const ocultas = [['apoie', config.mostrar_apoie], ['transparencia', config.mostrar_transparencia]].filter(([, v]) => !v).map(([p]) => p);
       for (const p of ocultas) await rm(join(raiz, p), { recursive: true, force: true });
       const paginas = (await listar(raiz)).filter((f) => f.endsWith('.html'));
       // 3. Gera o sitemap.xml para os buscadores.

@@ -125,6 +125,8 @@ content:
     path: src/data/site.json
     fields:
       - { name: em_construcao, label: "Site em construção (ligado: página provisória na raiz e site em /novo; desligado: site na raiz)", type: boolean }
+      - { name: mostrar_apoie, label: "Mostrar página Apoie (e os botões e links de apoio)", type: boolean }
+      - { name: mostrar_transparencia, label: Mostrar página Transparência, type: boolean }
       - { name: nome, label: Nome do site, type: string }
       - { name: nome_legal, label: Nome legal (rodapé e Transparência), type: string }
       - { name: cnpj, label: CNPJ, type: string }
