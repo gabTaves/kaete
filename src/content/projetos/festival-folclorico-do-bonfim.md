@@ -4,8 +4,8 @@ nota: cultura popular no meio da mata
 resumo: Festival de cultura popular brasileira no Bonfim, com oficinas, brincadeiras, capoeira, contação de histórias e feira local, coorganizado pela Kaeté.
 status: realizado
 ordem: 11
-imagem: /images/diario/festival-capoeira.jpg
-imagem_alt: Músicos tocando pandeiro e berimbau numa roda ao ar livre
+imagem: /images/diario/festival-tambor.jpg
+imagem_alt: "Mãos tocando um atabaque de madeira na roda do festival"
 com_quem: Comunidade do Bonfim, famílias e visitantes
 onde: Bonfim, Petrópolis
 quando: 30 de setembro de 2023

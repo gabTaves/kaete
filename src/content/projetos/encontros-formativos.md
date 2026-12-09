@@ -4,8 +4,8 @@ nota: aprender em roda
 resumo: Festivais culturais, vivências e encontros de formação para educadores, famílias e comunidades, dentro e fora de Petrópolis.
 status: realizado
 ordem: 12
-imagem: /images/diario/encontro25-grupo.jpg
-imagem_alt: "Educadores e educadoras reunidos e sorrindo depois de um encontro de formação"
+imagem: /images/diario/festival-capoeira.jpg
+imagem_alt: "Músicos tocando pandeiro e berimbau na roda de capoeira do Festival Folclórico do Bonfim"
 com_quem: Educadores, famílias, escolas e comunidades
 onde: Petrópolis e encontros pelo Brasil
 quando: Desde 2023
