@@ -222,7 +222,7 @@ html { scroll-padding-top: 90px; }
 @media (max-width: 700px) { .mata { height: 110px; background-size: auto 110px, auto 110px; } }
 .rodape { margin-top: -1px; background: var(--verde-escuro); color: var(--folha-clara); font-size: .98rem; }
 .rodape a { color: var(--folha-clara); }
-.rodape .grade { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 32px; padding: 8px 24px 40px; }
+.rodape .grade { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; padding: 8px 24px 40px; }
 .rodape .nome { font-family: var(--titulo); font-size: 1.6rem; color: var(--creme); display: flex; align-items: center; gap: 10px; }
 .rodape .nome img { width: 40px; }
 .rodape strong { color: var(--creme); }
