@@ -400,3 +400,5 @@ a.ic-email::before { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .conteiner:has(> .sementes[data-n="7"]) > h2 { text-align: center; }
 @media (max-width: 640px) { .parceiros { gap: 10px; } .parceiros .nota { flex-basis: 100%; } .parceiro { min-width: 0; min-height: 44px; padding: 6px 14px; font-size: .85rem; } }
 @media (max-width: 700px) { body:has(.barra-apoie) .rodape { padding-bottom: 84px; } }
+
+.aviso-privacidade { display: inline-block; margin-top: 6px; max-width: 620px; padding: 10px 18px; background: var(--folha-clara); border-radius: 22px 30px 26px 34px; font-size: .95rem; color: var(--cinza); }
