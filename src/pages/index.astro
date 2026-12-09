@@ -84,8 +84,13 @@ const ini = site.inicio;
   <Trilha motivos={['borboleta', 'samambaia', 'cogumelo']} />
 
   <section class="secao conteiner">
-    <p class="nota">o que estamos plantando</p>
-    <h2 style="margin-bottom:40px">Projetos</h2>
+    <div class="diario-topo" style="margin-bottom:40px">
+      <div>
+        <p class="nota">o que estamos plantando</p>
+        <h2>Projetos</h2>
+      </div>
+      <a class="botao" href="/projetos/">Ver todos os projetos</a>
+    </div>
     <div>
       {projetos.map((p) => (
         <div class="linha">
