@@ -90,13 +90,14 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .cabecalho.rolou { box-shadow: 0 6px 18px rgba(43,43,38,.12); }
 .cabecalho.rolou .conteiner { padding-top: 8px; padding-bottom: 8px; }
 .cabecalho .conteiner, .marca img { transition: padding .2s ease, width .2s ease; }
-.cabecalho.rolou .marca img { width: 40px; }
+.cabecalho.rolou .marca .marca-simbolo { width: 40px; }
+.cabecalho.rolou .marca .marca-palavra { width: 100px; }
 html { scroll-padding-top: 90px; }
 .cabecalho .conteiner { display: flex; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
 .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.marca img { width: 48px; height: auto; }
-.marca span { font-family: var(--titulo); font-weight: 600; font-size: 1.45rem; color: var(--verde); line-height: .95; }
-.marca small { display: block; font-size: 1rem; color: var(--terra); }
+.marca img { height: auto; }
+.marca .marca-simbolo { width: 48px; }
+.marca .marca-palavra { width: 118px; }
 .menu { margin-left: auto; }
 .menu ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; align-items: center; }
 .menu a { display: block; text-decoration: none; color: var(--carvao); font-weight: 700; font-size: .95rem; padding: 10px 12px; border-radius: var(--botao); }
@@ -228,7 +229,7 @@ html { scroll-padding-top: 90px; }
 .rodape .linha-final > span { opacity: .8; }
 .rodape-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .rodape-centro { text-align: center; padding: 8px 24px 44px; display: flex; flex-direction: column; align-items: center; }
-.rodape-simbolo { width: 56px; height: auto; margin-bottom: 8px; }
+.rodape-simbolo { width: 110px; height: auto; margin-bottom: 14px; }
 .rodape-desc { margin: 6px 0 0; opacity: .9; max-width: 560px; }
 .rodape-centro .nota-manuscrita { font-family: var(--mao); font-size: 2rem; margin: 30px 0 0; color: var(--creme); }
 .rodape-convite { margin: 4px 0 0; max-width: 640px; }
