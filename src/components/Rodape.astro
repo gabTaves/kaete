@@ -17,9 +17,9 @@ const ano = new Date().getFullYear();
     </div>
     <div>
       <strong>Institucional</strong>
-      <div><a href="/transparencia/">Transparência</a></div>
+      {site.em_construcao && <div><a href="/transparencia/">Transparência</a></div>}
       <div><a href="/privacidade/">Privacidade</a></div>
-      <div><a href="/apoie/">Apoie pelo PIX</a></div>
+      {site.em_construcao && <div><a href="/apoie/">Apoie pelo PIX</a></div>}
     </div>
   </div>
   <div class="conteiner linha-final">{site.nome_legal} · CNPJ {site.cnpj} · {ano}</div>

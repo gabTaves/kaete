@@ -23,7 +23,7 @@ const ini = site.inicio;
       <p class="texto">{ini.texto}</p>
       <div class="acoes">
         <a class="botao" href="/projetos/">Conheça os projetos</a>
-        <a class="link-seta" href="/apoie/" style="color:var(--laranja)">Apoie pelo PIX</a>
+        {site.em_construcao && <a class="link-seta" href="/apoie/" style="color:var(--laranja)">Apoie pelo PIX</a>}
       </div>
     </div>
     <div class="foto">
@@ -117,6 +117,7 @@ const ini = site.inicio;
     <p class="centro" style="margin-top:36px"><a class="link-seta" href="/diario/">Ler o diário</a></p>
   </section>
 
+  {site.em_construcao && (
   <section class="conteiner" style="padding-bottom:40px">
     <div class="bloco-laranja">
       <div style="max-width:560px">
@@ -126,6 +127,7 @@ const ini = site.inicio;
       <a class="botao botao-creme" href="/apoie/">Quero apoiar</a>
     </div>
   </section>
+  )}
 
   <section class="conteiner" style="padding-bottom:24px">
     <div class="parceiros">

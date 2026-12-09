@@ -25,7 +25,7 @@ const ativo = (href: string) => atual === href || atual.startsWith(href);
       </button>
       <ul>
         {itens.map((i) => <li><a href={i.href} aria-current={ativo(i.href) ? 'page' : undefined}>{i.rotulo}</a></li>)}
-        <li><a class="botao botao-laranja" href="/apoie/" aria-current={ativo('/apoie/') ? 'page' : undefined}>Apoie</a></li>
+        {site.em_construcao && <li><a class="botao botao-laranja" href="/apoie/" aria-current={ativo('/apoie/') ? 'page' : undefined}>Apoie</a></li>}
       </ul>
     </nav>
     <div class="veu"></div>

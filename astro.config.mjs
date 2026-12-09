@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import { readdir, readFile, writeFile, mkdir, rename, copyFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile, rm, mkdir, rename, copyFile } from 'node:fs/promises';
 import { join, relative, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,6 +18,10 @@ const linksRelativos = () => ({
         const p = join(d, e.name);
         return e.isDirectory() ? listar(p) : [p];
       }))).flat();
+      const config = JSON.parse(await readFile(new URL('./src/data/site.json', import.meta.url), 'utf8'));
+      // Apoie e Transparência só aparecem enquanto o site está em construção (em /novo).
+      const ocultas = config.em_construcao ? [] : ['apoie', 'transparencia'];
+      for (const p of ocultas) await rm(join(raiz, p), { recursive: true, force: true });
       const paginas = (await listar(raiz)).filter((f) => f.endsWith('.html'));
       // 3. Gera o sitemap.xml para os buscadores.
       const urls = paginas.filter((f) => !f.endsWith('404.html')).map((f) => {
@@ -27,6 +31,7 @@ const linksRelativos = () => ({
       await writeFile(join(raiz, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
       for (const arquivo of paginas) {
         let html = await readFile(arquivo, 'utf8');
+        for (const p of ocultas) html = html.replace(new RegExp(`<a\\s[^>]*href="/${p}/?"[^>]*>(.*?)</a>`, 'gs'), '$1');
         html = html.replace(/<a\s([^>]*?)href="(https?:\/\/[^"]+)"([^>]*)>/g, (tag, antes, url, depois) => {
           if (url.startsWith('https://kaete.eco.br') || /\starget=/.test(antes + depois)) return tag;
           return `<a ${antes}href="${url}"${depois} target="_blank" rel="noopener noreferrer">`;
@@ -38,7 +43,6 @@ const linksRelativos = () => ({
         await writeFile(arquivo, novo);
       }
       // 4. Modo "em construção" (chave no CMS): o site vai para /novo e a página provisória fica na raiz.
-      const config = JSON.parse(await readFile(new URL('./src/data/site.json', import.meta.url), 'utf8'));
       if (config.em_construcao) {
         const itens = await readdir(raiz);
         await mkdir(join(raiz, 'novo'));
