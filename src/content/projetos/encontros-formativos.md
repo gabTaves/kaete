@@ -4,8 +4,8 @@ nota: aprender em roda
 resumo: Festivais culturais, vivências e encontros de formação para educadores, famílias e comunidades, dentro e fora de Petrópolis.
 status: realizado
 ordem: 12
-imagem: /images/diario/montanha-educadores.jpg
-imagem_alt: "Quatro educadores da Kaeté de camiseta verde, abraçados na entrada do Parnaso"
+imagem: /images/diario/montanha-roda.jpg
+imagem_alt: "Educadores e participantes em roda numa trilha da mata, na Abertura da Temporada de Montanha"
 com_quem: Educadores, famílias, escolas e comunidades
 onde: Petrópolis e encontros pelo Brasil
 quando: Desde 2023
