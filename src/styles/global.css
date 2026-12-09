@@ -388,3 +388,11 @@ a[href*="instagram.com/kaeteeducadora"]::before, a[href*="instagram.com/p/"]::be
   --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='20' height='20' rx='5.5'/%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Ccircle cx='17.6' cy='6.4' r='.6' fill='black'/%3E%3C/svg%3E");
 }
 a.ic-email::before { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='4.5' width='19' height='15' rx='3'/%3E%3Cpath d='m3.5 6.5 8.5 6.5 8.5-6.5'/%3E%3C/svg%3E"); }
+
+/* 7 sementes: 4 em cima e 3 embaixo, centralizadas, com o ícone acima do texto */
+.sementes[data-n="7"] { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 28px; }
+.sementes[data-n="7"] li { flex: 0 1 calc((100% - 3 * 28px) / 4); flex-direction: column; align-items: center; text-align: center; }
+.sementes[data-n="7"] li > div { align-items: center; }
+@media (max-width: 960px) { .sementes[data-n="7"] li { flex-basis: calc((100% - 28px) / 2); } }
+@media (max-width: 560px) { .sementes[data-n="7"] li { flex-basis: 100%; } }
+.conteiner:has(> .sementes[data-n="7"]) > h2 { text-align: center; }

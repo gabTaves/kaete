@@ -26,7 +26,7 @@ const resumos = Object.fromEntries((await getCollection('diario', (p) => !p.data
     <section class="secao" style="padding-top:16px">
       <div class="conteiner" style="background:var(--folha-clara);border-radius:var(--bloco);padding:56px 48px">
         {d.itens_titulo && <h2 style="margin-bottom:28px">{d.itens_titulo}</h2>}
-        <ul class="sementes">
+        <ul class="sementes" data-n={d.itens.length}>
           {d.itens.map((i, n) => (
             <li><span class="icone"><Natureza tipo={(['broto', 'cogumelo', 'samambaia', 'borboleta', 'lupa', 'coracao', 'pinhao', 'besouro'] as const)[n % 8]} tamanho={30} /></span><div><strong>{i.nome}</strong><span>{i.descricao}</span></div></li>
           ))}
