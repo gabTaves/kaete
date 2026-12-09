@@ -4,8 +4,8 @@ nota: aprendendo com os saberes da floresta
 resumo: Toda semana, as crianças da E.M. Leonardo Boff aprendem na mata que abraça a escola, com trilhas, assembleias e cuidado com o território.
 status: em andamento
 ordem: 1
-imagem: /images/guardioes-serra.jpg
-imagem_alt: "Vista do alto da trilha dos Guardiões: a serra coberta de mata, o vale e a estrada lá embaixo"
+imagem: /images/guardioes-escola.jpg
+imagem_alt: "Educadores da Kaeté reunidos em frente à fachada amarela da E.M. Leonardo Boff"
 com_quem: Crianças do 1º ao 5º ano
 onde: E.M. Leonardo Boff e a mata do entorno, em Petrópolis
 quando: Toda semana, de fevereiro a dezembro
