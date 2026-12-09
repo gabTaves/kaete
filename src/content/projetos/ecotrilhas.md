@@ -4,8 +4,8 @@ nota: caminhar junto também é aprender
 resumo: Trilhas interpretativas guiadas para famílias e escolas em parques e matas de Petrópolis, com paradas para sentir, observar e conversar sobre o território.
 status: em andamento
 ordem: 2
-imagem: /images/trilha-familias.jpg
-imagem_alt: Famílias e crianças caminham em fila numa trilha estreita no meio da mata
+imagem: /images/diario/familias-fila.jpg
+imagem_alt: "Famílias caminham em fila por uma trilha na mata, vistas de costas"
 com_quem: Famílias, escolas e grupos, de 5 a 16 anos
 onde: Parques e matas de diferentes pontos de Petrópolis
 quando: Ao longo do ano, divulgadas na Agenda

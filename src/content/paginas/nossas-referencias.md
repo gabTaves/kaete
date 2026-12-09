@@ -2,8 +2,8 @@
 title: Nossas Referências
 nota: uma muvuca de sementes
 intro: "Muvuca é a mistura de sementes que se planta junta para fazer nascer uma floresta. Nossa Muvuca Pedagógica é uma combinação viva de práticas ancestrais e inovações educacionais, baseada em ciência, experiência e escuta sensível."
-imagem: /images/binoculo.jpg
-imagem_alt: Criança sorri segurando binóculos de papelão ao lado de folhas, sementes e pedras recolhidas na mata
+imagem: /images/diario/montanha-lupa.jpg
+imagem_alt: "Mão segura uma lupa diante do musgo de um tronco na mata"
 itens_titulo: As sementes da nossa muvuca
 itens:
   - nome: Tradições brincantes

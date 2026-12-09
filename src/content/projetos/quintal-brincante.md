@@ -4,8 +4,8 @@ nota: é brincando que se aprende
 resumo: Encontros semanais de brincar livre com crianças pequenas no quintal do Projeto Sunseed, em Petrópolis.
 status: realizado
 ordem: 10
-imagem: /images/diario/quintal-pedal.jpg
-imagem_alt: Criança pequena pedala uma bicicleta rosa no quintal
+imagem: /images/quintal-capa.jpg
+imagem_alt: "Criança pedala uma bicicleta rosa com rodinhas no quintal"
 com_quem: Crianças pequenas e suas famílias
 onde: Quintal do Projeto Sunseed, Petrópolis
 quando: De 2022 a 2023, aos sábados de manhã

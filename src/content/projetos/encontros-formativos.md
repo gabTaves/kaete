@@ -4,8 +4,8 @@ nota: aprender em roda
 resumo: Festivais culturais, vivências e encontros de formação para educadores, famílias e comunidades, dentro e fora de Petrópolis.
 status: realizado
 ordem: 12
-imagem: /images/figueira.jpg
-imagem_alt: Criança no alto de uma figueira enorme coberta de musgo
+imagem: /images/diario/encontro25-grupo.jpg
+imagem_alt: "Educadores e educadoras reunidos e sorrindo depois de um encontro de formação"
 com_quem: Educadores, famílias, escolas e comunidades
 onde: Petrópolis e encontros pelo Brasil
 quando: Desde 2023
