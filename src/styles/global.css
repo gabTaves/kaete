@@ -343,3 +343,8 @@ html { scroll-padding-top: 90px; }
 @media (prefers-reduced-motion: reduce) {
   .abertura .mancha, .linha-foto.mancha, .divisor-trilha svg { animation: none !important; }
 }
+
+/* No celular, botões largos com cantos em % ficam pontudos: usa cantos em px, ainda irregulares */
+@media (max-width: 860px) {
+  .botao, .menu a { border-radius: 22px 30px 24px 32px / 26px 22px 30px 24px; }
+}
