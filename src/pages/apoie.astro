@@ -24,7 +24,7 @@ const formas = [
       <p>Qualquer valor ajuda, na hora.</p>
       <div class="cartao">
         {site.pix_qrcode && <div class="qr"><img src={site.pix_qrcode} alt="QR code do PIX da Kaeté" width="180" height="180" /></div>}
-        <span style="font-size:.95rem;color:var(--cinza)">Chave PIX (celular)</span>
+        <span style="font-size:.95rem;color:var(--cinza)">Chave PIX (e-mail)</span>
         <span class="chave" id="chave">{site.pix_exibicao}</span>
         <button class="botao botao-laranja" type="button" id="copiar" data-chave={site.pix_chave}>Copiar chave PIX</button>
         <span id="copiado" role="status" aria-live="polite" style="font-size:.95rem;color:var(--verde);min-height:1.4em"></span>
