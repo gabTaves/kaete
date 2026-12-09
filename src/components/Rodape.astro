@@ -4,25 +4,23 @@ const ano = new Date().getFullYear();
 ---
 <div class="mata" aria-hidden="true"></div>
 <footer class="rodape">
-  <div class="conteiner grade" style="padding-left:24px;padding-right:24px">
-    <div>
-      <div class="nome"><img src="/images/simbolo-claro.png" alt="" width="40" height="46" />{site.nome}</div>
-      <p style="margin-top:10px">{site.descricao}</p>
-    </div>
-    <div>
-      <strong>Institucional</strong>
-      {site.mostrar_transparencia && <div><a href="/transparencia/">Transparência</a></div>}
-      <div><a href="/privacidade/">Privacidade</a></div>
-      {site.mostrar_apoie && <div><a href="/apoie/">Apoie pelo PIX</a></div>}
-    </div>
-  </div>
-  <div class="conteiner contato-convite" id="contato">
+  <div class="conteiner rodape-centro" id="contato">
+    <img class="rodape-simbolo" src="/images/simbolo-claro.png" alt="" width="56" height="64" />
+    <div class="nome">{site.nome}</div>
+    <p class="rodape-desc">{site.descricao}</p>
     <p class="nota-manuscrita">vamos conversar?</p>
-    <p>Quer ser parceiro, participar ou levar uma vivência para o seu grupo? Fale com a gente.</p>
+    <p class="rodape-convite">Quer ser parceiro, participar ou levar uma vivência para o seu grupo? Fale com a gente.</p>
     <div class="contato-botoes">
       <a class="contato-pilula ic-email" href={`mailto:${site.email}`}>{site.email}</a>
       <a class="contato-pilula" href={`https://www.instagram.com/${site.instagram}/`}>@{site.instagram}</a>
     </div>
   </div>
-  <div class="conteiner linha-final">{site.nome_legal} · CNPJ {site.cnpj} · {ano}</div>
+  <div class="conteiner linha-final">
+    <span>{site.nome_legal} · CNPJ {site.cnpj} · {ano}</span>
+    <nav class="rodape-links" aria-label="Institucional">
+      {site.mostrar_transparencia && <a href="/transparencia/">Transparência</a>}
+      <a href="/privacidade/">Privacidade</a>
+      {site.mostrar_apoie && <a href="/apoie/">Apoie pelo PIX</a>}
+    </nav>
+  </div>
 </footer>
