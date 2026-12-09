@@ -11,7 +11,7 @@ const ano = new Date().getFullYear();
     </div>
     <div>
       <strong>Contato</strong>
-      <div><a href={`mailto:${site.email}`}>{site.email}</a></div>
+      <div><a class="ic-email" href={`mailto:${site.email}`}>{site.email}</a></div>
       <div>{site.endereco}</div>
       <div><a href={`https://www.instagram.com/${site.instagram}/`}>Instagram @{site.instagram}</a></div>
     </div>
@@ -26,8 +26,8 @@ const ano = new Date().getFullYear();
     <p class="nota-manuscrita">vamos conversar?</p>
     <p>Quer ser parceiro, participar ou levar uma vivência para o seu grupo? Fale com a gente.</p>
     <div class="contato-botoes">
-      <a class="contato-pilula" href={`mailto:${site.email}`}>✉ {site.email}</a>
-      <a class="contato-pilula" href={`https://www.instagram.com/${site.instagram}/`}>◎ @{site.instagram}</a>
+      <a class="contato-pilula ic-email" href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="contato-pilula" href={`https://www.instagram.com/${site.instagram}/`}>@{site.instagram}</a>
     </div>
   </div>
   <div class="conteiner linha-final">{site.nome_legal} · CNPJ {site.cnpj} · {ano}</div>
