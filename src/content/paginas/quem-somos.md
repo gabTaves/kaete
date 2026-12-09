@@ -50,7 +50,7 @@ A Kaeté continua germinando, com raízes no chão e olhos no horizonte.
 - **Julho de 2023** Recebemos o [Título de Utilidade Pública](/diario/2023-07-11-titulo-de-utilidade-publica/) de Petrópolis.
 - **Setembro de 2023** Coorganizamos o [1º Festival Folclórico do Bonfim](/diario/2023-09-30-festival-folclorico-do-bonfim/).
 - **Outubro de 2024** [Mutirão de manejo](/diario/2024-10-24-mutirao-de-manejo-na-floresta-escola/) na Floresta-Escola da E.M. Leonardo Boff.
-- **Novembro de 2024** [Encontro com José Pacheco](/diario/2024-11-28-encontro-com-jose-pacheco/).
+- **Novembro de 2024** [Encontro com José Pacheco](/diario/2024-11-07-encontro-com-jose-pacheco/).
 - **Novembro de 2025** Ato brincante no [Infâncias em Ocupação Climática](/diario/2025-11-13-infancias-em-ocupacao-climatica/).
 - **Dezembro de 2025** [Vivência de Floresta-Escola no ENARC](/diario/2025-12-11-floresta-escola-no-enarc/).
 - **Maio de 2026** A Kaeté entra no [Mapa de Experiências Inspiradoras](/diario/2026-05-12-mapa-de-experiencias-inspiradoras/) do MEC.
