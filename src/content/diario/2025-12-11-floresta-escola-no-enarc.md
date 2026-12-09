@@ -1,6 +1,6 @@
 ---
 title: Vivência de Floresta-Escola no ENARC 2025
-date: 2025-12-09
+date: 2025-12-11
 resumo: Dois dias de prática e formação com educadores de todo o país, junto com o Núcleo Ecoarte.
 imagem: /images/figueira.jpg
 imagem_alt: Criança no alto de uma figueira enorme coberta de musgo

@@ -1,6 +1,6 @@
 ---
 title: No Mapa de Experiências Inspiradoras do MEC
-date: 2026-06-16
+date: 2026-05-12
 resumo: O Guardiões Kaetés, feito com a E.M. Leonardo Boff, foi selecionado pelo Ministério da Educação.
 imagem: /images/mirante.jpg
 imagem_alt: Crianças e educador num mirante sobre o vale
