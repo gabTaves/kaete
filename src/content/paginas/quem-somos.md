@@ -42,6 +42,7 @@ A Kaeté continua germinando, com raízes no chão e olhos no horizonte.
 - **Janeiro de 2022** Assembleia de fundação da associação.
 - **Maio de 2022** [A primeira Ecotrilha Kaeté](/diario/2022-05-09-primeira-ecotrilha/), no Parque Natural Municipal de Petrópolis.
 - **Setembro de 2022** O [Quintal Brincante](/diario/2022-09-21-quintal-brincante/) acontece toda semana no Projeto Sunseed.
+- **Maio de 2023** [Expedição cultural "13 de maio representa liberdade?"](/diario/2023-05-13-expedicao-cultural-13-de-maio/), pelo centro histórico de Petrópolis.
 - **Julho de 2023** Recebemos o [Título de Utilidade Pública](/diario/2023-07-11-titulo-de-utilidade-publica/) de Petrópolis.
 - **Setembro de 2023** Coorganizamos o [1º Festival Folclórico do Bonfim](/diario/2023-09-30-festival-folclorico-do-bonfim/).
 - **Outubro de 2024** [Mutirão de manejo](/diario/2024-10-24-mutirao-de-manejo-na-floresta-escola/) na Floresta-Escola da E.M. Leonardo Boff.
