@@ -1,0 +1,26 @@
+---
+import site from '../data/site.json';
+const ano = new Date().getFullYear();
+---
+<div class="mata" aria-hidden="true"></div>
+<footer class="rodape">
+  <div class="conteiner grade" style="padding-left:24px;padding-right:24px">
+    <div>
+      <div class="nome"><img src="/images/simbolo-claro.png" alt="" width="40" height="46" />{site.nome}</div>
+      <p style="margin-top:10px">{site.descricao}</p>
+    </div>
+    <div>
+      <strong>Contato</strong>
+      <div><a href={`mailto:${site.email}`}>{site.email}</a></div>
+      <div>{site.endereco}</div>
+      <div><a href={`https://www.instagram.com/${site.instagram}/`}>Instagram @{site.instagram}</a></div>
+    </div>
+    <div>
+      <strong>Institucional</strong>
+      <div><a href="/transparencia/">Transparência</a></div>
+      <div><a href="/privacidade/">Privacidade</a></div>
+      <div><a href="/apoie/">Apoie pelo PIX</a></div>
+    </div>
+  </div>
+  <div class="conteiner linha-final">{site.nome_legal} · CNPJ {site.cnpj} · {ano}</div>
+</footer>

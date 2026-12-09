@@ -1,0 +1,55 @@
+---
+title: Quem somos
+nota: uma comunidade de aprendizagem
+intro: A Kaeté é uma associação sem fins lucrativos formada por educadores, famílias e cidadãos que acreditam que o contato com a natureza é um direito de todas as pessoas.
+imagem: /images/ecotrilha-grupo.jpg
+imagem_alt: Grupo de adultos e crianças reunido no alto da serra, com montanhas ao fundo
+itens_titulo: Nossos valores
+itens:
+  - nome: Responsabilidade
+    descricao: Cumprir os compromissos que assumimos.
+  - nome: Liberdade
+    descricao: Escolher com autonomia e responsabilidade.
+  - nome: Equidade
+    descricao: Igualdade de direitos.
+  - nome: Imaginação
+    descricao: Criar imagens novas combinando ideias.
+  - nome: Curiosidade
+    descricao: Estar presente, observar, experimentar.
+  - nome: Afeto
+    descricao: O movimento da alma em busca do que a alimenta.
+---
+
+Kaeté quer dizer "mata verdadeira" em tupi. Somos professores, pedagogos, ambientalistas, pesquisadores, artistas, famílias, estudantes e voluntários com um objetivo em comum: integrar de verdade educação e natureza.
+
+Atuamos como uma comunidade de aprendizagem que conecta escolas, famílias e territórios por meio de uma pedagogia integrada à floresta, com experiências transformadoras para crianças e adultos.
+
+## Nossa missão
+
+Promover processos de aprendizagem acessíveis que integrem comunidades e seus territórios, aliando o resgate de saberes ancestrais a uma pedagogia humanizada, para gerar conexões entre as pessoas e a natureza.
+
+## Como tudo começou
+
+A Kaeté nasceu do encontro entre sonhos, escutas e a vontade de transformar a relação entre educação e natureza. Em dezembro de 2020, um grupo de educadores, artistas e mobilizadores sociais se reuniu pela primeira vez para dar forma a um desejo coletivo: criar uma escola enraizada na floresta, com práticas pedagógicas vivas, conectadas ao território e à ancestralidade.
+
+Inspirados pelo Dragon Dreaming, por escolas transformadoras do Brasil e do mundo e pela filosofia africana Ubuntu, começamos a desenhar não só um projeto educacional, mas uma rede de cuidado, escuta e construção conjunta. Nossas reuniões sempre equilibraram as questões práticas, como a criação da associação, com conversas sobre o que realmente importa: a relação que queremos cultivar entre pessoas, comunidade e ambiente.
+
+A Kaeté continua germinando, com raízes no chão e olhos no horizonte.
+
+## Nossa trajetória
+
+- **Dezembro de 2020** Primeiro encontro do grupo que daria origem à Kaeté.
+- **Janeiro de 2022** Assembleia de fundação da associação.
+- **Maio de 2022** [A primeira Ecotrilha Kaeté](/diario/2022-05-09-primeira-ecotrilha/), no Parque Natural Municipal de Petrópolis.
+- **Setembro de 2022** O [Quintal Brincante](/diario/2022-09-21-quintal-brincante/) acontece toda semana no Projeto Sunseed.
+- **Julho de 2023** Recebemos o [Título de Utilidade Pública](/diario/2023-07-11-titulo-de-utilidade-publica/) de Petrópolis.
+- **Setembro de 2023** Coorganizamos o [1º Festival Folclórico do Bonfim](/diario/2023-09-30-festival-folclorico-do-bonfim/).
+- **Outubro de 2024** [Mutirão de manejo](/diario/2024-10-24-mutirao-de-manejo-na-floresta-escola/) na Floresta-Escola da E.M. Leonardo Boff.
+- **Novembro de 2024** [Encontro com José Pacheco](/diario/2024-11-28-encontro-com-jose-pacheco/).
+- **Novembro de 2025** Ato brincante no [Infâncias em Ocupação Climática](/diario/2025-11-13-infancias-em-ocupacao-climatica/).
+- **Dezembro de 2025** [Vivência de Floresta-Escola no ENARC](/diario/2025-12-09-floresta-escola-no-enarc/).
+- **Junho de 2026** A Kaeté entra no [Mapa de Experiências Inspiradoras](/diario/2026-06-16-mapa-de-experiencias-inspiradoras/) do MEC.
+
+## Como nos organizamos
+
+Somos uma associação civil com Assembleia Geral, Diretoria e Conselho Fiscal. O trabalho do dia a dia acontece em núcleos, como o Pedagógico e o de Comunicação. Quem compartilha nossa filosofia e quer contribuir é bem-vindo: [veja como participar](/apoie/).

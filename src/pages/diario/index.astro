@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Folha from '../../components/Folha.astro';
+import { dataLonga } from '../../lib/datas';
+import site from '../../data/site.json';
+const posts = (await getCollection('diario', (d) => !d.data.rascunho)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base titulo="Diário da Floresta" descricao="Relatos, conquistas e descobertas da Kaeté Educadora.">
+  <section class="conteiner cabeca-pagina">
+    <Folha tamanho={120} estilo="right:4%;top:0;transform:rotate(25deg);opacity:.85" />
+    <p class="nota">o que anda acontecendo</p>
+    <h1>Diário da Floresta</h1>
+    <p style="font-size:1.2rem;max-width:620px">Relatos das trilhas, das descobertas das crianças e do que a Kaeté anda fazendo. Tem mais no <a href={`https://www.instagram.com/${site.instagram}/`}>Instagram</a>.</p>
+  </section>
+  <section class="conteiner" style="padding:24px 24px 48px">
+    <div class="polaroides">
+      {posts.map((d) => (
+        <a class="polaroide" href={`/diario/${d.id}/`}>
+          <div class="quadro">{d.data.imagem ? <img src={d.data.imagem} alt={d.data.imagem_alt} loading="lazy" width="600" height="600" /> : <img class="sem-foto" src="/images/simbolo-verde.png" alt="" />}</div>
+          <div class="legenda">{d.data.title}<span class="quando">{dataLonga(d.data.date)}</span></div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

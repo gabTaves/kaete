@@ -1,0 +1,85 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Folha from '../../components/Folha.astro';
+import Onda from '../../components/Onda.astro';
+
+export async function getStaticPaths() {
+  const projetos = await getCollection('projetos');
+  return projetos.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const d = p.data;
+const fatos = [['com quem', d.com_quem], ['onde', d.onde], ['quando', d.quando]].filter(([, v]) => v);
+---
+<Base titulo={d.title} descricao={d.resumo} imagem={d.imagem || undefined}>
+  <section class="conteiner abertura" style="padding-top:8px">
+    <Folha tamanho={130} estilo="left:-70px;top:-24px;transform:rotate(-20deg);opacity:.55" />
+    <div style="position:relative;z-index:2">
+      <p class="migalhas"><a href="/">Início</a> / <a href="/projetos/">Projetos</a> / {d.title}</p>
+      {d.nota && <p class="nota">{d.nota}</p>}
+      <h1>{d.title}</h1>
+      <p class="texto">{d.resumo}</p>
+    </div>
+    <div class="foto">
+      {d.imagem && <div class="mancha mancha-3" style="width:100%;height:100%"><img src={d.imagem} alt={d.imagem_alt} width="1400" height="1050" fetchpriority="high" /></div>}
+      <Folha cor="laranja" tamanho={90} estilo="right:0;top:-20px;transform:rotate(30deg)" />
+    </div>
+  </section>
+
+  {fatos.length > 0 && (
+    <section class="conteiner" style="padding-bottom:48px">
+      <div class="pilulas">{fatos.map(([r, v]) => <div class="pilula"><div class="rotulo">{r}</div><div class="valor">{v}</div></div>)}</div>
+    </section>
+  )}
+
+  <section class="secao estreito prosa" style="padding-top:8px"><Content /></section>
+
+  {d.etapas.length > 0 && (
+    <>
+      <Onda lado="cima" />
+      <section class="faixa-verde">
+        <div class="conteiner" style="padding-top:24px;padding-bottom:56px">
+          <p class="nota nota-clara centro">o ciclo do ano</p>
+          <h2 class="centro" style="margin-bottom:8px">Um ano inteiro na floresta</h2>
+          <p class="centro" style="margin-bottom:36px">Cada ciclo começa com escuta e termina em celebração.</p>
+          <div style="position:relative">
+            <svg class="ciclo-caminho" aria-hidden="true" viewBox="0 0 1000 120" preserveAspectRatio="none"><path d="M0 20C120 20 120 70 220 70S350 30 450 30 580 80 680 80 830 20 1000 20" stroke="#5FA36E" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" fill="none"></path></svg>
+            <ol class="ciclo">
+              {d.etapas.map((e, i) => <li><div class="num">{i + 1}</div><div class="periodo">{e.periodo}</div><div class="nome">{e.nome}</div></li>)}
+            </ol>
+          </div>
+        </div>
+      </section>
+      <Onda lado="baixo" />
+    </>
+  )}
+
+  {d.galeria.length > 0 && (
+    <section class="secao conteiner">
+      <p class="nota">do nosso diário</p>
+      <h2 style="margin-bottom:36px">Momentos do projeto</h2>
+      <div class="polaroides">
+        {d.galeria.map((g) => (
+          <figure class="polaroide">
+            <div class="quadro"><img src={g.imagem} alt={g.legenda} loading="lazy" width="600" height="600" /></div>
+            {g.legenda && <figcaption>{g.legenda}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {d.chamada_titulo && (
+    <section class="conteiner" style="padding-bottom:32px">
+      <div class="bloco-laranja">
+        <div style="max-width:600px"><h2>{d.chamada_titulo}</h2><p>{d.chamada_texto}</p></div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a class="botao botao-creme" href="mailto:kaete@kaete.eco.br">Fale com a gente</a>
+          <a class="botao" href="/apoie/">Apoie o projeto</a>
+        </div>
+      </div>
+    </section>
+  )}
+</Base>

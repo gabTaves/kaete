@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Folha from '../components/Folha.astro';
+---
+<Base titulo="Página não encontrada">
+  <section class="estreito centro secao" style="position:relative">
+    <Folha tamanho={110} estilo="left:10%;top:0;transform:rotate(-20deg)" />
+    <p class="nota">ops, saímos da trilha</p>
+    <h1>Página não encontrada</h1>
+    <p>O endereço pode ter mudado. Que tal voltar para o começo?</p>
+    <a class="botao" href="/">Ir para o início</a>
+  </section>
+</Base>

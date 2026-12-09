@@ -1,0 +1,7 @@
+---
+interface Props { lado?: 'cima' | 'baixo'; cor?: string }
+const { lado = 'cima', cor = '#0F6B34' } = Astro.props;
+---
+{lado === 'cima'
+  ? <svg class="onda" aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 60C180 10 330 90 520 50S860 0 1040 40s290 30 400-10V90H0z" fill={cor}></path></svg>
+  : <svg class="onda" aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 0H1440V40c-160 40-320 50-520 20S560 0 360 40 100 70 0 30z" fill={cor}></path></svg>}

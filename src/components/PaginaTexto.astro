@@ -1,0 +1,37 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Folha from './Folha.astro';
+interface Props { id: string; icones?: boolean }
+const { id } = Astro.props;
+const pagina = await getEntry('paginas', id);
+if (!pagina) throw new Error(`Página ${id} não encontrada`);
+const { Content } = await render(pagina);
+const d = pagina.data;
+---
+<Base titulo={d.title} descricao={d.intro || undefined} imagem={d.imagem || undefined}>
+  <section class="conteiner cabeca-pagina" style={d.imagem ? 'display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:center' : ''}>
+    <Folha tamanho={120} estilo="left:-70px;top:-24px;transform:rotate(-20deg);opacity:.55" />
+    <div style="position:relative;z-index:2">
+      {d.nota && <p class="nota">{d.nota}</p>}
+      <h1>{d.title}</h1>
+      {d.intro && <p style="font-size:1.2rem;max-width:560px">{d.intro}</p>}
+    </div>
+    {d.imagem && <div class="mancha mancha-3" style="aspect-ratio:4/3"><img src={d.imagem} alt={d.imagem_alt} width="1400" height="1050" /></div>}
+  </section>
+
+  {d.itens.length > 0 && (
+    <section class="secao" style="padding-top:16px">
+      <div class="conteiner" style="background:var(--folha-clara);border-radius:var(--bloco);padding:56px 48px">
+        {d.itens_titulo && <h2 style="margin-bottom:28px">{d.itens_titulo}</h2>}
+        <ul class="sementes">
+          {d.itens.map((i) => (
+            <li><span class="icone"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 100 100"><path d="M50 95C20 70 15 35 50 5c35 30 30 65 0 90z" fill="#0F6B34"></path></svg></span><div><strong>{i.nome}</strong><span>{i.descricao}</span></div></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="secao estreito prosa"><Content /></section>
+</Base>

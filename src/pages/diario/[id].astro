@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { dataLonga } from '../../lib/datas';
+export async function getStaticPaths() {
+  const posts = await getCollection('diario', (d) => !d.data.rascunho);
+  return posts.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const d = p.data;
+---
+<Base titulo={d.title} descricao={d.resumo || undefined} imagem={d.imagem || undefined}>
+  <article class="estreito" style="padding-top:16px;padding-bottom:40px">
+    <p class="migalhas"><a href="/">Início</a> / <a href="/diario/">Diário</a></p>
+    <p class="nota">{dataLonga(d.date)}</p>
+    <h1>{d.title}</h1>
+    {d.resumo && <p style="font-size:1.2rem">{d.resumo}</p>}
+    {d.imagem && (
+      <figure class="polaroide" style="max-width:560px;margin:28px auto 36px;transform:rotate(-1.5deg)">
+        <div class="quadro" style="aspect-ratio:auto"><img src={d.imagem} alt={d.imagem_alt} width="1400" height="1050" /></div>
+      </figure>
+    )}
+    <div class="prosa"><Content /></div>
+    {d.galeria.length > 0 && (
+      <section class="galeria-post" aria-label="Galeria de fotos">
+        <p class="nota" style="text-align:center">mais fotos</p>
+        <div class="polaroides">
+          {d.galeria.map((g, i) => (
+            <a class="polaroide" href={g.imagem} data-indice={i}>
+              <span class="quadro"><img src={g.imagem} alt={g.legenda || `Foto ${i + 1} de ${d.galeria.length}`} loading="lazy" width="600" height="600" /></span>
+              {g.legenda && <span class="legenda">{g.legenda}</span>}
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+    {d.instagram && <p style="margin-top:28px"><a class="link-seta" href={d.instagram}>Ver a publicação no Instagram</a></p>}
+    <p style="margin-top:28px"><a href="/diario/">← Voltar ao diário</a></p>
+  </article>
+  {d.galeria.length > 0 && (
+    <dialog class="lupa" aria-label="Foto ampliada">
+      <button class="lupa-fechar" type="button" aria-label="Fechar">×</button>
+      <button class="lupa-seta lupa-anterior" type="button" aria-label="Foto anterior">‹</button>
+      <figure><img alt="" /><figcaption></figcaption></figure>
+      <button class="lupa-seta lupa-proxima" type="button" aria-label="Próxima foto">›</button>
+    </dialog>
+  )}
+</Base>
+
+<script>
+  const lupa = document.querySelector<HTMLDialogElement>('.lupa');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.galeria-post a[data-indice]')];
+  if (lupa && links.length) {
+    const img = lupa.querySelector('img')!;
+    const legenda = lupa.querySelector('figcaption')!;
+    let atual = 0;
+    const mostra = (i: number) => {
+      atual = (i + links.length) % links.length;
+      const a = links[atual];
+      img.src = a.href;
+      img.alt = a.querySelector('img')?.alt || '';
+      legenda.textContent = a.querySelector('.legenda')?.textContent || '';
+    };
+    links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); mostra(i); lupa.showModal(); }));
+    lupa.querySelector('.lupa-fechar')!.addEventListener('click', () => lupa.close());
+    lupa.querySelector('.lupa-anterior')!.addEventListener('click', () => mostra(atual - 1));
+    lupa.querySelector('.lupa-proxima')!.addEventListener('click', () => mostra(atual + 1));
+    lupa.addEventListener('click', (e) => { if (e.target === lupa) lupa.close(); });
+    lupa.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') mostra(atual - 1);
+      if (e.key === 'ArrowRight') mostra(atual + 1);
+    });
+    if (links.length < 2) lupa.querySelectorAll<HTMLElement>('.lupa-seta').forEach((b) => (b.hidden = true));
+  }
+</script>

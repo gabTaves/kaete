@@ -1,0 +1,64 @@
+{
+  "nome": "Kaeté Educadora",
+  "nome_legal": "Associação Comunidade de Aprendizagem da Floresta",
+  "cnpj": "48.820.782/0001-31",
+  "descricao": "Educação ambiental viva, feita com escolas, famílias e as matas de Petrópolis.",
+  "email": "kaete@kaete.eco.br",
+  "endereco": "Rua Carlos von Montfort, 326, Petrópolis, RJ",
+  "instagram": "kaeteeducadora",
+  "pix_chave": "24992632401",
+  "pix_exibicao": "(24) 99263-2401",
+  "pix_qrcode": "",
+  "inicio": {
+    "nota": "Kaeté quer dizer “mata verdadeira”",
+    "titulo": "A natureza é a maior sala de aula que existe",
+    "texto": "Somos um coletivo de educadores, famílias e amantes da natureza em Petrópolis. Levamos crianças e adultos para aprender com a floresta, toda semana.",
+    "imagem": "/images/arvore-criancas.jpg",
+    "imagem_alt": "Crianças sobem numa figueira enorme no meio da mata",
+    "quem_somos": "Acreditamos que o contato com a natureza é um direito de todas as crianças, e que aprender pode (e deve) ser prazeroso, brincante e transformador.",
+    "vivencias_titulo": "O que as crianças vivem",
+    "vivencias": [
+      {
+        "nome": "Trilhas interpretativas",
+        "descricao": "Caminhadas guiadas com paradas para observar, sentir e perguntar."
+      },
+      {
+        "nome": "Assembleias e rodas",
+        "descricao": "As crianças combinam acordos e decidem juntas como cuidar do grupo e da mata."
+      },
+      {
+        "nome": "Cuidado com a mata",
+        "descricao": "Observação de campo, oficinas investigativas e pequenas ações de cuidado com o território."
+      }
+    ]
+  },
+  "parceiros": [
+    {
+      "nome": "E.M. Leonardo Boff",
+      "logo": "",
+      "link": ""
+    },
+    {
+      "nome": "GEPEADS · UFRRJ",
+      "logo": "",
+      "link": ""
+    },
+    {
+      "nome": "Núcleo Ecoarte de Educação",
+      "logo": "",
+      "link": "https://www.instagram.com/ecoarte_ecoarte/"
+    }
+  ],
+  "apoie": {
+    "texto": "Sua ajuda mantém crianças aprendendo na floresta toda semana.",
+    "mensal": "Agende um PIX recorrente para a mesma chave no app do seu banco. Assim a gente consegue planejar o ano.",
+    "destino": "Educadores nas atividades semanais, materiais pedagógicos e kits de segurança e primeiros socorros.",
+    "voluntariado_link": "",
+    "materiais": [
+      "Livros infantis sobre natureza",
+      "Lupas, binóculos e cadernos de campo",
+      "Cordas, lonas e ferramentas pequenas",
+      "Kits de primeiros socorros"
+    ]
+  }
+}

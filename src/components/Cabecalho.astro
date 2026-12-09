@@ -1,0 +1,53 @@
+---
+import site from '../data/site.json';
+const atual = Astro.url.pathname;
+const itens = [
+  { href: '/quem-somos/', rotulo: 'Quem somos' },
+  { href: '/nossas-referencias/', rotulo: 'Nossas Referências' },
+  { href: '/projetos/', rotulo: 'Projetos' },
+  { href: '/agenda/', rotulo: 'Agenda' },
+  { href: '/diario/', rotulo: 'Diário' },
+];
+const ativo = (href: string) => atual === href || atual.startsWith(href);
+---
+<header class="cabecalho">
+  <div class="conteiner">
+    <a class="marca" href="/" aria-label={`${site.nome}, página inicial`}>
+      <img src="/images/simbolo-verde.png" alt="" width="48" height="56" />
+      <span>Kaeté<small>Educadora</small></span>
+    </a>
+    <button class="abrir-menu" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F6B34" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <button class="abrir-menu fechar-menu" type="button" aria-label="Fechar menu">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F6B34" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <ul>
+        {itens.map((i) => <li><a href={i.href} aria-current={ativo(i.href) ? 'page' : undefined}>{i.rotulo}</a></li>)}
+        <li><a class="botao botao-laranja" href="/apoie/" aria-current={ativo('/apoie/') ? 'page' : undefined}>Apoie</a></li>
+      </ul>
+    </nav>
+    <div class="veu"></div>
+  </div>
+</header>
+<script>
+  const menu = document.getElementById('menu');
+  const abrir = document.querySelector('.abrir-menu:not(.fechar-menu)');
+  const fechar = document.querySelector('.fechar-menu');
+  const veu = document.querySelector('.veu');
+  const muda = (aberto: boolean) => {
+    menu?.classList.toggle('aberto', aberto);
+    veu?.classList.toggle('aberto', aberto);
+    abrir?.setAttribute('aria-expanded', String(aberto));
+    if (aberto) (menu?.querySelector('a') as HTMLElement | null)?.focus();
+  };
+  abrir?.addEventListener('click', () => muda(true));
+  fechar?.addEventListener('click', () => muda(false));
+  veu?.addEventListener('click', () => muda(false));
+  const cabecalho = document.querySelector('.cabecalho');
+  const rolou = () => cabecalho?.classList.toggle('rolou', window.scrollY > 10);
+  window.addEventListener('scroll', rolou, { passive: true });
+  rolou();
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') muda(false); });
+</script>

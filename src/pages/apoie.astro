@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Folha from '../components/Folha.astro';
+import site from '../data/site.json';
+const ap = site.apoie;
+const formas = [
+  { nome: 'Seja voluntário', texto: 'Na floresta, na escola ou na comunicação.', href: ap.voluntariado_link || `mailto:${site.email}?subject=Quero%20ser%20volunt%C3%A1rio` },
+  { nome: 'Doe materiais', texto: 'Veja abaixo o que está faltando.', href: '#materiais' },
+  { nome: 'Seja parceiro', texto: 'Escolas, universidades, coletivos e empresas.', href: `mailto:${site.email}?subject=Parceria` },
+  { nome: 'Compartilhe', texto: `Siga e divulgue @${site.instagram}.`, href: `https://www.instagram.com/${site.instagram}/` },
+];
+---
+<Base titulo="Apoie" descricao="Apoie a Kaeté Educadora pelo PIX, como voluntário ou com materiais." semBarra>
+  <section class="conteiner cabeca-pagina">
+    <Folha cor="laranja" tamanho={80} estilo="right:-14px;top:-24px;transform:rotate(30deg);opacity:.8" />
+    <p class="nota">cada gesto planta uma árvore</p>
+    <h1>Apoie a Kaeté</h1>
+    <p style="font-size:1.2rem;max-width:620px">{ap.texto}</p>
+  </section>
+
+  <section class="conteiner" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:start;padding-bottom:48px">
+    <div class="pix">
+      <h2>Doe pelo PIX</h2>
+      <p>Qualquer valor ajuda, na hora.</p>
+      <div class="cartao">
+        {site.pix_qrcode && <div class="qr"><img src={site.pix_qrcode} alt="QR code do PIX da Kaeté" width="180" height="180" /></div>}
+        <span style="font-size:.95rem;color:var(--cinza)">Chave PIX (celular)</span>
+        <span class="chave" id="chave">{site.pix_exibicao}</span>
+        <button class="botao botao-laranja" type="button" id="copiar" data-chave={site.pix_chave}>Copiar chave PIX</button>
+        <span id="copiado" role="status" aria-live="polite" style="font-size:.95rem;color:var(--verde);min-height:1.4em"></span>
+        <span style="font-size:.9rem;color:var(--cinza)">Em nome de {site.nome_legal}</span>
+      </div>
+    </div>
+    <div>
+      <div class="bilhete">
+        <p class="nota" style="font-size:1.5rem">dica</p>
+        <h3>Quer apoiar todo mês?</h3>
+        <p style="margin:0">{ap.mensal}</p>
+      </div>
+      <div style="margin-top:36px">
+        <p class="nota" style="font-size:1.5rem">para onde vai</p>
+        <p>{ap.destino} As contas ficam em <a href="/transparencia/">Transparência</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" style="background:var(--folha-clara);border-radius:var(--bloco);max-width:1240px;margin:0 auto">
+    <div class="conteiner">
+      <p class="nota">e não é só dinheiro</p>
+      <h2 style="margin-bottom:28px">Outras formas de ajudar</h2>
+      <ul class="sementes">
+        {formas.map((f) => <li><span class="icone"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 100 100"><path d="M50 95C20 70 15 35 50 5c35 30 30 65 0 90z" fill="#0F6B34"></path></svg></span><div><strong><a href={f.href} style="text-decoration:none">{f.nome}</a></strong><span>{f.texto}</span></div></li>)}
+      </ul>
+    </div>
+  </section>
+
+  {ap.materiais.length > 0 && (
+    <section class="estreito secao" id="materiais">
+      <p class="nota">lista de desejos</p>
+      <h2>Materiais que fazem falta</h2>
+      <ul class="prosa">{ap.materiais.map((m) => <li>{m}</li>)}</ul>
+      <p>Para combinar a entrega, escreva para <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </section>
+  )}
+</Base>
+<script>
+  const b = document.getElementById('copiar');
+  const s = document.getElementById('copiado');
+  b?.addEventListener('click', async () => {
+    const chave = b.dataset.chave || '';
+    try { await navigator.clipboard.writeText(chave); if (s) s.textContent = 'Chave copiada! Agora é só colar no app do banco.'; }
+    catch { if (s) s.textContent = `Copie a chave: ${chave}`; }
+  });
+</script>

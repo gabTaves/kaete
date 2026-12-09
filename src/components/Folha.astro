@@ -1,0 +1,10 @@
+---
+interface Props { cor?: 'verde' | 'laranja'; tamanho?: number; estilo?: string }
+const { cor = 'verde', tamanho = 120, estilo = '' } = Astro.props;
+const fill = cor === 'laranja' ? '#E9822D' : '#5FA36E';
+const stroke = cor === 'laranja' ? '#8A3F0F' : '#0F6B34';
+---
+<svg class="folha" aria-hidden="true" width={tamanho} height={tamanho} viewBox="0 0 100 100" style={estilo}>
+  <path d="M50 95C20 70 15 35 50 5c35 30 30 65 0 90z" fill={fill}></path>
+  <path d="M50 92V12M50 40l-14-10M50 55l16-12M50 70l-16-10" stroke={stroke} stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+</svg>

@@ -1,0 +1,171 @@
+# Configuração do Pages CMS (https://pagescms.org)
+# Cada item abaixo vira uma seção no painel.
+
+media:
+  input: public/images
+  output: /images
+  categories: [image]
+
+content:
+  - name: diario
+    label: Diário da Floresta
+    type: collection
+    path: src/content/diario
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Título, type: string, required: true }
+      - { name: date, label: Data, type: date, required: true }
+      - { name: resumo, label: Resumo (aparece nas listas), type: text }
+      - { name: imagem, label: Foto, type: image, description: "Rostos de crianças sempre borrados antes de enviar." }
+      - { name: imagem_alt, label: Descrição da foto (para leitores de tela), type: string }
+      - { name: instagram, label: Link do post no Instagram, type: string }
+      - name: galeria
+        label: Galeria de fotos
+        description: "Fotos extras do post. Rostos de crianças sempre borrados antes de enviar."
+        type: object
+        list: true
+        fields:
+          - { name: imagem, label: Foto, type: image }
+          - { name: legenda, label: Legenda (opcional), type: string }
+      - { name: rascunho, label: Rascunho (não publicar ainda), type: boolean, default: false }
+      - { name: body, label: Texto, type: rich-text }
+
+  - name: agenda
+    label: Agenda
+    type: collection
+    path: src/content/agenda
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Atividade, type: string, required: true }
+      - { name: date, label: Data, type: date, required: true }
+      - { name: horario, label: Horário, type: string }
+      - { name: local, label: Local, type: string }
+      - { name: publico, label: Para quem, type: string }
+      - { name: inscricao, label: Link de inscrição (ex. Google Forms), type: string }
+      - { name: rascunho, label: Rascunho (não publicar ainda), type: boolean, default: false }
+      - { name: body, label: Descrição, type: rich-text }
+
+  - name: projetos
+    label: Projetos
+    type: collection
+    path: src/content/projetos
+    view:
+      fields: [title, status]
+    fields:
+      - { name: title, label: Nome do projeto, type: string, required: true }
+      - { name: nota, label: Frase manuscrita acima do título, type: string }
+      - { name: resumo, label: Resumo, type: text, required: true }
+      - name: status
+        label: Situação
+        type: select
+        default: em andamento
+        options:
+          values: [em andamento, realizado]
+      - { name: ordem, label: Ordem na lista (1 aparece primeiro), type: number, default: 10 }
+      - { name: imagem, label: Foto principal, type: image }
+      - { name: imagem_alt, label: Descrição da foto, type: string }
+      - { name: com_quem, label: Com quem, type: string }
+      - { name: onde, label: Onde, type: string }
+      - { name: quando, label: Quando, type: string }
+      - name: etapas
+        label: Ciclo do ano
+        type: object
+        list: true
+        fields:
+          - { name: periodo, label: Período, type: string }
+          - { name: nome, label: Etapa, type: string }
+      - name: galeria
+        label: Galeria
+        type: object
+        list: true
+        fields:
+          - { name: imagem, label: Foto, type: image }
+          - { name: legenda, label: Legenda, type: string }
+      - { name: chamada_titulo, label: Chamada final (título), type: string }
+      - { name: chamada_texto, label: Chamada final (texto), type: string }
+      - { name: body, label: Texto da página, type: rich-text }
+
+  - name: paginas
+    label: Páginas fixas
+    type: collection
+    path: src/content/paginas
+    operations:
+      create: false
+      delete: false
+    fields:
+      - { name: title, label: Título, type: string, required: true }
+      - { name: nota, label: Frase manuscrita acima do título, type: string }
+      - { name: intro, label: Introdução, type: text }
+      - { name: imagem, label: Foto, type: image }
+      - { name: imagem_alt, label: Descrição da foto, type: string }
+      - { name: itens_titulo, label: Título da lista (valores, sementes...), type: string }
+      - name: itens
+        label: Itens da lista
+        type: object
+        list: true
+        fields:
+          - { name: nome, label: Nome, type: string }
+          - { name: descricao, label: Descrição, type: string }
+      - { name: body, label: Texto, type: rich-text }
+
+  - name: site
+    label: Configurações do site
+    type: file
+    path: src/data/site.json
+    fields:
+      - { name: nome, label: Nome do site, type: string }
+      - { name: nome_legal, label: Nome legal (rodapé e Transparência), type: string }
+      - { name: cnpj, label: CNPJ, type: string }
+      - { name: descricao, label: Descrição curta, type: text }
+      - { name: email, label: E-mail de contato, type: string }
+      - { name: endereco, label: Endereço, type: string }
+      - { name: instagram, label: Usuário do Instagram (sem @), type: string }
+      - { name: pix_chave, label: Chave PIX (só números), type: string }
+      - { name: pix_exibicao, label: Chave PIX como aparece no site, type: string }
+      - { name: pix_qrcode, label: Imagem do QR code do PIX, type: image }
+      - name: inicio
+        label: Página inicial
+        type: object
+        fields:
+          - { name: nota, label: Frase manuscrita, type: string }
+          - { name: titulo, label: Título principal, type: string }
+          - { name: texto, label: Texto de abertura, type: text }
+          - { name: imagem, label: Foto de abertura, type: image }
+          - { name: imagem_alt, label: Descrição da foto, type: string }
+          - { name: quem_somos, label: Frase da faixa verde, type: text }
+          - { name: vivencias_titulo, label: Título do bloco de vivências, type: string }
+          - name: vivencias
+            label: Vivências
+            type: object
+            list: true
+            fields:
+              - { name: nome, label: Nome, type: string }
+              - { name: descricao, label: Descrição, type: text }
+      - name: parceiros
+        label: Parceiros
+        type: object
+        list: true
+        fields:
+          - { name: nome, label: Nome, type: string }
+          - { name: logo, label: Logo, type: image }
+          - { name: link, label: Site ou Instagram, type: string }
+      - name: apoie
+        label: Página Apoie
+        type: object
+        fields:
+          - { name: texto, label: Texto de abertura, type: text }
+          - { name: mensal, label: Dica do PIX mensal, type: text }
+          - { name: destino, label: Para onde vai o dinheiro, type: text }
+          - { name: voluntariado_link, label: Link do formulário de voluntariado, type: string }
+          - { name: materiais, label: Materiais que fazem falta, type: string, list: true }
