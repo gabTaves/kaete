@@ -7,7 +7,7 @@ const formas = [
   { nome: 'Seja voluntário', texto: 'Na floresta, na escola ou na comunicação.', href: ap.voluntariado_link || `mailto:${site.email}?subject=Quero%20ser%20volunt%C3%A1rio` },
   { nome: 'Doe materiais', texto: 'Veja abaixo o que está faltando.', href: '#materiais' },
   { nome: 'Seja parceiro', texto: 'Escolas, universidades, coletivos e empresas.', href: `mailto:${site.email}?subject=Parceria` },
-  { nome: 'Compartilhe', texto: `Siga e divulgue @${site.instagram}.`, href: `https://www.instagram.com/${site.instagram}/` },
+  { nome: 'Compartilhe', texto: 'Siga e divulgue', href: '', ig: true },
 ];
 ---
 <Base titulo="Apoie" descricao="Apoie a Kaeté Educadora pelo PIX, como voluntário ou com materiais." semBarra>
@@ -49,7 +49,7 @@ const formas = [
       <p class="nota">e não é só dinheiro</p>
       <h2 style="margin-bottom:28px">Outras formas de ajudar</h2>
       <ul class="sementes">
-        {formas.map((f) => <li><span class="icone"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 100 100"><path d="M50 95C20 70 15 35 50 5c35 30 30 65 0 90z" fill="#0F6B34"></path></svg></span><div><strong><a href={f.href} style="text-decoration:none">{f.nome}</a></strong><span>{f.texto}</span></div></li>)}
+        {formas.map((f) => <li><span class="icone"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 100 100"><path d="M50 95C20 70 15 35 50 5c35 30 30 65 0 90z" fill="#0F6B34"></path></svg></span><div><strong>{f.href ? <a href={f.href} style="text-decoration:none">{f.nome}</a> : f.nome}</strong><span>{f.texto}{f.ig && <> <a href={`https://www.instagram.com/${site.instagram}/`}>@{site.instagram}</a>.</>}</span></div></li>)}
       </ul>
     </div>
   </section>
