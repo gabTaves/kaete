@@ -348,3 +348,24 @@ html { scroll-padding-top: 90px; }
 @media (max-width: 860px) {
   .botao, .menu a { border-radius: 22px 30px 24px 32px / 26px 22px 30px 24px; }
 }
+
+/* Diário em destaque na home */
+.diario-topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; }
+.diario-topo h2 { margin: 0; font-size: clamp(2rem, 4.5vw, 3rem); }
+.diario-sub { margin: 6px 0 0; color: var(--cinza); max-width: 520px; }
+.diario-destaque { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(20px, 4vw, 48px); align-items: center; text-decoration: none; color: inherit; background: var(--folha-clara); border-radius: var(--bloco); padding: clamp(16px, 3vw, 32px); margin-bottom: 40px; transition: transform .2s ease; }
+.diario-destaque:hover { transform: translateY(-3px) rotate(-.3deg); }
+.diario-destaque .foto { aspect-ratio: 4 / 3; overflow: hidden; }
+.diario-destaque .foto img { width: 100%; height: 100%; object-fit: cover; }
+.diario-destaque h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 4px 0 10px; }
+.diario-destaque p { margin: 0 0 14px; font-size: 1.08rem; }
+.diario-destaque .selo { display: inline-block; background: var(--laranja); color: #fff; font-weight: 700; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; padding: 5px 12px; border-radius: 20px 26px 22px 28px / 24px 20px 26px 22px; }
+.diario-destaque .quando { display: block; font-family: var(--mao); font-size: 1.4rem; color: var(--terra); margin-top: 10px; }
+.diario-mais .polaroide { flex-basis: 200px; max-width: 260px; }
+@media (max-width: 760px) { .diario-destaque { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .diario-mais { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .diario-mais .polaroide { max-width: none; padding: 8px 8px 10px; }
+  .diario-mais .polaroide .legenda { font-size: 1.1rem; }
+  .diario-mais .polaroide .quando { font-size: .75rem; }
+}

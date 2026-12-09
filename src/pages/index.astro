@@ -15,7 +15,9 @@ const proximas = todasAgenda.filter((a) => a.data.date >= hoje).sort((a, b) => +
 const passadas = todasAgenda.filter((a) => a.data.date < hoje).sort((a, b) => +b.data.date - +a.data.date);
 const agenda = [...proximas.map((a) => ({ a, passou: false })), ...passadas.map((a) => ({ a, passou: true }))];
 const idDiario = (v: string) => v.split('/').pop()!.replace(/\.md$/, '');
-const diario = (await getCollection('diario', (d) => !d.data.rascunho)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const diario = (await getCollection('diario', (d) => !d.data.rascunho)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 5);
+const totalDiario = (await getCollection('diario', (d) => !d.data.rascunho)).length;
+const [destaque, ...outros] = diario;
 const ini = site.inicio;
 ---
 <Base>
@@ -27,6 +29,7 @@ const ini = site.inicio;
       <p class="texto">{ini.texto}</p>
       <div class="acoes">
         <a class="botao" href="/projetos/">Conheça os projetos</a>
+        <a class="link-seta" href="/diario/">Leia o Diário</a>
         {site.mostrar_apoie && <a class="link-seta" href="/apoie/" style="color:var(--laranja)">Apoie pelo PIX</a>}
       </div>
     </div>
@@ -46,6 +49,39 @@ const ini = site.inicio;
     </div>
   </section>
   <Onda lado="baixo" />
+
+  <section class="secao conteiner diario-home">
+    <div class="diario-topo">
+      <div>
+        <p class="nota">o que anda acontecendo</p>
+        <h2>Diário da Floresta</h2>
+        <p class="diario-sub">Relatos, fotos e descobertas das nossas trilhas, rodas e encontros.</p>
+      </div>
+      <a class="botao" href="/diario/">Ler todos os {totalDiario} relatos</a>
+    </div>
+    {destaque && (
+      <a class="diario-destaque" href={`/diario/${destaque.id}/`}>
+        <div class="foto mancha mancha-3">{destaque.data.imagem && <img src={destaque.data.imagem} alt={destaque.data.imagem_alt} loading="lazy" width="900" height="700" />}</div>
+        <div class="texto">
+          <span class="selo">relato mais recente</span>
+          <span class="quando">{dataLonga(destaque.data.date)}</span>
+          <h3>{destaque.data.title}</h3>
+          <p>{destaque.data.resumo}</p>
+          <span class="link-seta">Ler o relato</span>
+        </div>
+      </a>
+    )}
+    <div class="polaroides diario-mais">
+      {outros.map((d) => (
+        <a class="polaroide" href={`/diario/${d.id}/`}>
+          <div class="quadro">{d.data.imagem ? <img src={d.data.imagem} alt={d.data.imagem_alt} loading="lazy" width="600" height="600" /> : <img class="sem-foto" src="/images/simbolo-verde.png" alt="" />}</div>
+          <div class="legenda">{d.data.title}<span class="quando">{dataLonga(d.data.date)}</span></div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <Trilha motivos={['borboleta', 'samambaia', 'cogumelo']} />
 
   <section class="secao conteiner">
     <p class="nota">o que estamos plantando</p>
@@ -128,21 +164,7 @@ const ini = site.inicio;
     });
   </script>
 
-  <Trilha motivos={['borboleta', 'samambaia', 'cogumelo']} />
 
-  <section class="secao conteiner">
-    <p class="nota centro">o que anda acontecendo</p>
-    <h2 class="centro" style="margin-bottom:40px">Diário da Floresta</h2>
-    <div class="polaroides">
-      {diario.map((d) => (
-        <a class="polaroide" href={`/diario/${d.id}/`}>
-          <div class="quadro">{d.data.imagem ? <img src={d.data.imagem} alt={d.data.imagem_alt} loading="lazy" width="600" height="600" /> : <img class="sem-foto" src="/images/simbolo-verde.png" alt="" />}</div>
-          <div class="legenda">{d.data.title}<span class="quando">{dataLonga(d.data.date)}</span></div>
-        </a>
-      ))}
-    </div>
-    <p class="centro" style="margin-top:36px"><a class="link-seta" href="/diario/">Ler o diário</a></p>
-  </section>
 
   {site.mostrar_apoie && (
   <section class="conteiner" style="padding-bottom:40px">
