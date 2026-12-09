@@ -19,6 +19,25 @@
     "imagem": "/images/diario/montanha-roda.jpg",
     "imagem_alt": "Educadores e participantes em roda numa trilha no meio da mata",
     "quem_somos": "Acreditamos que o contato com a natureza é um direito de todas as crianças, e que aprender pode (e deve) ser prazeroso, brincante e transformador.",
+    "quem_somos_texto": "Kaeté quer dizer \"mata verdadeira\" em tupi. Somos educadores, famílias, artistas e pesquisadores que, desde 2020, levam a aprendizagem para dentro da floresta, em Petrópolis.",
+    "quem_somos_bilhete": "com o pé na mata desde 2020 ♡",
+    "quem_somos_fotos": [
+      {
+        "imagem": "/images/diario/montanha-educadores.jpg",
+        "alt": "Quatro educadores da Kaeté abraçados, de camiseta verde, com a serra ao fundo",
+        "legenda": "nossos educadores"
+      },
+      {
+        "imagem": "/images/diario/montanha-lupa.jpg",
+        "alt": "Mão segurando uma lupa diante de um tronco coberto de musgo",
+        "legenda": "olhar de perto"
+      },
+      {
+        "imagem": "/images/diario/primeira-tinta.jpg",
+        "alt": "Criança, com o rosto coberto por um emoji, faz tinta natural com folhas numa mesa ao ar livre",
+        "legenda": "mão na massa"
+      }
+    ],
     "vivencias_titulo": "O que as crianças vivem",
     "vivencias": [
       {
