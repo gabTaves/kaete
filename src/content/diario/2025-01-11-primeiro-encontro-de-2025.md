@@ -1,6 +1,6 @@
 ---
 title: "Primeiro encontro de 2025"
-date: 2025-02-05
+date: 2025-01-11
 resumo: "Confraternização e primeira tertúlia do ano, renovando laços e sonhos."
 imagem: /images/diario/encontro25-grupo.jpg
 imagem_alt: "Grupo de educadores da Kaeté sorrindo juntos num quintal com plantas"

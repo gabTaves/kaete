@@ -1,6 +1,6 @@
 ---
 title: "Encontro com José Pacheco"
-date: 2024-11-28
+date: 2024-11-07
 resumo: "Recebemos o educador José Pacheco para uma tarde de troca sobre comunidade e aprendizagem."
 imagem: /images/diario/pacheco-grupo-2.jpg
 imagem_alt: "Grande grupo de educadores reunido com José Pacheco num salão com colunas"

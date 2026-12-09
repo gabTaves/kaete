@@ -1,6 +1,6 @@
 ---
 title: Visita ao Pocinho da Vila Rica
-date: 2026-06-15
+date: 2026-03-21
 resumo: Um dia de caminhada, conversa, café compartilhado e brincadeiras no 4º Distrito.
 imagem: /images/escalada.jpg
 imagem_alt: Criança sobe numa árvore alta, vista de baixo entre as folhas

@@ -25,5 +25,5 @@ Além das atividades com crianças, a Kaeté participa e organiza encontros onde
 
 - [1º Festival Folclórico do Bonfim](/diario/2023-09-30-festival-folclorico-do-bonfim/)
 - [Abertura da Temporada de Montanha 2024](/diario/2024-06-02-abertura-da-temporada-de-montanha/)
-- [Encontro com José Pacheco](/diario/2024-11-28-encontro-com-jose-pacheco/)
-- [Vivência de Floresta-Escola no ENARC 2025](/diario/2025-12-09-floresta-escola-no-enarc/)
+- [Encontro com José Pacheco](/diario/2024-11-07-encontro-com-jose-pacheco/)
+- [Vivência de Floresta-Escola no ENARC 2025](/diario/2025-12-11-floresta-escola-no-enarc/)

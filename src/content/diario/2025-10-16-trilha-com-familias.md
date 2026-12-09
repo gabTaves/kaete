@@ -1,6 +1,6 @@
 ---
 title: Trilha com as famílias
-date: 2025-10-17
+date: 2025-10-16
 resumo: Crianças, famílias e educadores caminharam juntos pela mata.
 imagem: /images/trilha-familias.jpg
 imagem_alt: Famílias caminham em fila numa trilha estreita no meio da mata
