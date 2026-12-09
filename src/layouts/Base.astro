@@ -55,6 +55,27 @@ const og = new URL(imagem, Astro.site);
     <Cabecalho />
     <main id="conteudo"><slot /></main>
     <Rodape />
+    <script>
+      // Animações de entrada: cada elemento brota quando chega na tela.
+      const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!calmo && 'IntersectionObserver' in window) {
+        const alvos = document.querySelectorAll<HTMLElement>([
+          'main h1', 'main h2', 'main .nota', 'main .abertura .texto', 'main .abertura .acoes',
+          '.mancha', '.linha', '.polaroide', '.sementes li', '.pilula', '.trilha li', '.bloco-laranja',
+          '.bloco-vivencias', '.faixa-agenda', '.parceiro', '.prosa > *', '.divisor-trilha span', '.pix', '.bilhete', '.vazio',
+        ].join(','));
+        const obs = new IntersectionObserver((entradas) => {
+          entradas.forEach((e) => { if (e.isIntersecting) { (e.target as HTMLElement).classList.add('brotou'); obs.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        alvos.forEach((el) => {
+          if (el.closest('.cartao-diario') || el.parentElement?.closest('.brota')) return;
+          const irmaos = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.matches(el.tagName)) : [];
+          el.style.setProperty('--atraso', `${Math.min(irmaos.indexOf(el), 6) * 90}ms`);
+          el.classList.add(el.matches('.mancha') ? 'brota-foto' : el.matches('.divisor-trilha span') ? 'brota-pulo' : 'brota');
+          obs.observe(el);
+        });
+      }
+    </script>
     {!semBarra && <div class="barra-apoie"><a class="botao botao-laranja" href="/apoie/">Apoie pelo PIX</a></div>}
   </body>
 </html>
