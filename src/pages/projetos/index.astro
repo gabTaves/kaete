@@ -29,10 +29,15 @@ const realizados = todos.filter((p) => p.data.status === 'realizado');
   {realizados.length > 0 && (
     <section class="secao conteiner">
       <p class="nota">o que já fizemos</p>
-      <h2>Realizados</h2>
-      <ul class="sementes" style="margin-top:24px">
-        {realizados.map((p) => <li><div><strong><a href={`/projetos/${p.id}/`}>{p.data.title}</a></strong><span>{p.data.resumo}</span></div></li>)}
-      </ul>
+      <h2>Projetos que já semeamos</h2>
+      <div class="polaroides" style="margin-top:32px">
+        {realizados.map((p) => (
+          <a class="polaroide" href={`/projetos/${p.id}/`}>
+            <div class="quadro">{p.data.imagem && <img src={p.data.imagem} alt={p.data.imagem_alt} loading="lazy" width="600" height="600" />}</div>
+            <div class="legenda">{p.data.title}<span class="quando">{p.data.quando}</span></div>
+          </a>
+        ))}
+      </div>
     </section>
   )}
 </Base>
