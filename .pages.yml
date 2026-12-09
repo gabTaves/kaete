@@ -153,7 +153,7 @@ content:
           - { name: quem_somos_texto, label: Texto curto da faixa verde (Quem somos), type: text }
           - { name: quem_somos_bilhete, label: Bilhete manuscrito sobre as fotos, type: string }
           - name: quem_somos_fotos
-            label: Fotos da faixa verde (até 3; crianças sempre com emoji no rosto)
+            label: Fotos da faixa verde (até 3; crianças sempre com o rosto oculto)
             type: object
             list: true
             fields:
