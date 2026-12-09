@@ -1,6 +1,6 @@
 {
   "em_construcao": true,
-  "mostrar_apoie": true,
+  "mostrar_apoie": false,
   "mostrar_transparencia": true,
   "nome": "Kaeté Educadora",
   "nome_legal": "Associação Comunidade de Aprendizagem da Floresta",
@@ -11,7 +11,6 @@
   "instagram": "kaeteeducadora",
   "pix_chave": "pix@kaete.eco.br",
   "pix_exibicao": "pix@kaete.eco.br",
-  "pix_qrcode": "",
   "inicio": {
     "nota": "aprender brincando, com o pé na mata",
     "titulo": "Educação ambiental integrada à natureza para todas as idades",
@@ -37,23 +36,17 @@
   },
   "parceiros": [
     {
-      "nome": "E.M. Leonardo Boff",
-      "logo": "",
-      "link": ""
+      "nome": "E.M. Leonardo Boff"
     },
     {
-      "nome": "GEPEADS · UFRRJ",
-      "logo": "",
-      "link": ""
+      "nome": "GEPEADS · UFRRJ"
     },
     {
       "nome": "Núcleo Ecoarte de Educação",
-      "logo": "",
       "link": "https://www.instagram.com/ecoarte_ecoarte/"
     },
     {
       "nome": "Projeto Sunseed",
-      "logo": "",
       "link": "https://www.instagram.com/projetosunseed/"
     }
   ],
@@ -61,7 +54,6 @@
     "texto": "Sua ajuda mantém crianças aprendendo na floresta toda semana.",
     "mensal": "Agende um PIX recorrente para a mesma chave no app do seu banco. Assim a gente consegue planejar o ano.",
     "destino": "Educadores nas atividades semanais, materiais pedagógicos e kits de segurança e primeiros socorros.",
-    "voluntariado_link": "",
     "materiais": [
       "Livros infantis sobre natureza",
       "Lupas, binóculos e cadernos de campo",
