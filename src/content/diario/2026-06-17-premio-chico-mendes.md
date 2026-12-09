@@ -16,8 +16,6 @@ galeria:
     legenda: "O diploma do Prêmio Chico Mendes"
   - imagem: /images/diario/chico-mendes-camisa.jpg
     legenda: "Camisa de educador da Kaeté"
-  - imagem: /images/diario/chico-mendes-logo.jpg
-    legenda: "Vestindo a camisa"
 ---
 
 Em 17 de junho de 2026, a Kaeté recebeu o **Prêmio Chico Mendes**, entregue em sessão na Câmara Municipal de Petrópolis por indicação da vereadora Júlia.
