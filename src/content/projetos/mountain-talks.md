@@ -1,16 +1,18 @@
 ---
 title: Mountain Talks
 nota: papo de montanha, em inglês
-resumo: Caminhadas semanais pelas montanhas de Petrópolis para praticar conversação em inglês, juntando idioma, natureza, saúde e convivência.
+resumo: Caminhadas pelas montanhas de Petrópolis para praticar conversação em inglês, juntando idioma, natureza, saúde e convivência.
 status: em andamento
 ordem: 3
 imagem: /images/mountain-talks.jpg
-imagem_alt: "Cartaz do Mountain Talks: grupo de adultos no alto de uma montanha ao pôr do sol, com os logos do Medite na Montanha e da Kaeté"
+imagem_alt: "Grupo de adultos no alto de uma montanha de Petrópolis ao pôr do sol"
 com_quem: Pessoas de todas as idades (menores de idade acompanhados de um responsável)
 onde: Trilhas de Petrópolis, como Alto da Serra, Quitandinha, Caxambu, Bingen, Itaipava e Centro
 quando: Trilhas sociais uma vez por mês, divulgadas na Agenda
 etapas: []
-galeria: []
+galeria:
+  - imagem: /images/mountain-talks-cartaz.jpg
+    legenda: Trilhas sociais uma vez por mês
 chamada_titulo: Quer caminhar e conversar em inglês com a gente?
 chamada_texto: A participação é gratuita e as vagas são limitadas. Escreva para nós ou acompanhe @meditenamontanha no Instagram.
 ---

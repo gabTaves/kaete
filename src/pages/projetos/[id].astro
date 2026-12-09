@@ -15,7 +15,6 @@ const { Content } = await render(p);
 const d = p.data;
 const fatos = [['com quem', d.com_quem], ['onde', d.onde], ['quando', d.quando]].filter(([, v]) => v);
 ---
-import site from '../../data/site.json';
 <Base titulo={d.title} descricao={d.resumo} imagem={d.imagem || undefined}>
   <section class="conteiner abertura" style="padding-top:8px">
     
