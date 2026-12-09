@@ -79,10 +79,15 @@ const motivosValores = ['folha', 'borboleta', 'samambaia', 'lupa', 'cogumelo', '
       )}
     </div>
     {missao && (
-      <div class="estreito qs-missao">
-        <Natureza tipo="broto" tamanho={44} />
-        <p class="nota nota-clara">nossa missão</p>
-        <blockquote>{missao}</blockquote>
+      <div class="qs-missao">
+        <div class="qs-missao-cartao">
+          <div class="qs-missao-desenho"><Natureza tipo="broto" tamanho={78} /></div>
+          <div>
+            <p class="nota">nossa missão</p>
+            <blockquote>{missao}</blockquote>
+          </div>
+          <Folha cor="verde" tamanho={70} estilo="right:-14px;top:-30px;transform:rotate(25deg)" />
+        </div>
       </div>
     )}
   </section>
