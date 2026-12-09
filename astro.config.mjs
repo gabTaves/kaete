@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile, mkdir, rename, copyFile } from 'node:fs/promises';
 import { join, relative, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -36,6 +36,15 @@ const linksRelativos = () => ({
         const prefixo = ate ? ate + '/' : './';
         const novo = html.replace(/(\s(?:href|src)=")\/(?!\/)([^"]*)"/g, (_m, attr, caminho) => `${attr}${prefixo}${caminho}"`);
         await writeFile(arquivo, novo);
+      }
+      // 4. Modo "em construção" (chave no CMS): o site vai para /novo e a página provisória fica na raiz.
+      const config = JSON.parse(await readFile(new URL('./src/data/site.json', import.meta.url), 'utf8'));
+      if (config.em_construcao) {
+        const itens = await readdir(raiz);
+        await mkdir(join(raiz, 'novo'));
+        for (const item of itens) await rename(join(raiz, item), join(raiz, 'novo', item));
+        await copyFile(new URL('./src/em-construcao.html', import.meta.url), join(raiz, 'index.html'));
+        for (const f of ['.htaccess', 'robots.txt', 'favicon.png']) await copyFile(join(raiz, 'novo', f), join(raiz, f));
       }
     },
   },
