@@ -1,5 +1,6 @@
 ---
-import { getEntry, render } from 'astro:content';
+import { getEntry, getCollection, render } from 'astro:content';
+import { dataLonga } from '../lib/datas';
 import Base from '../layouts/Base.astro';
 import Natureza from './Natureza.astro';
 interface Props { id: string; icones?: boolean }
@@ -8,6 +9,7 @@ const pagina = await getEntry('paginas', id);
 if (!pagina) throw new Error(`Página ${id} não encontrada`);
 const { Content } = await render(pagina);
 const d = pagina.data;
+const resumos = Object.fromEntries((await getCollection('diario', (p) => !p.data.rascunho)).map((p) => [p.id, { t: p.data.title, r: p.data.resumo, i: p.data.imagem, a: p.data.imagem_alt, d: dataLonga(p.data.date) }]));
 ---
 <Base titulo={d.title} descricao={d.intro || undefined} imagem={d.imagem || undefined}>
   <section class="conteiner cabeca-pagina" style={d.imagem ? 'display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:center' : ''}>
@@ -34,4 +36,38 @@ const d = pagina.data;
   )}
 
   <section class="secao estreito prosa"><Content /></section>
+  <script type="application/json" id="resumos-diario" set:html={JSON.stringify(resumos)} />
+  <script>
+    // Na linha do tempo, os links do Diário abrem um cartãozinho com o resumo antes de levar ao post.
+    const dados = JSON.parse(document.getElementById('resumos-diario')?.textContent || '{}');
+    const links = document.querySelectorAll<HTMLAnchorElement>('.prosa [id^="nossa-traj"] + ul a[href*="diario/"]');
+    let aberto: HTMLElement | null = null;
+    const fechar = () => { aberto?.remove(); aberto = null; };
+    const abrir = (a: HTMLAnchorElement) => {
+      const m = a.getAttribute('href')!.match(/^(.*?)diario\/([^/]+)\/?$/);
+      const p = m && dados[m[2]];
+      if (!p) return;
+      if (aberto?.dataset.id === m![2]) return;
+      fechar();
+      const base = m![1];
+      const card = document.createElement('div');
+      card.className = 'cartao-diario'; card.dataset.id = m![2]; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', p.t);
+      card.innerHTML = (p.i ? `<img src="${base}${p.i.replace(/^\//, '')}" alt="">` : '') +
+        `<div><span class="quando"></span><strong></strong><p></p><a class="link-seta" href="${a.getAttribute('href')}">Ler no Diário</a></div>`;
+      card.querySelector('.quando')!.textContent = p.d;
+      card.querySelector('strong')!.textContent = p.t;
+      card.querySelector('p')!.textContent = p.r;
+      a.closest('li')!.appendChild(card);
+      aberto = card;
+      card.addEventListener('mouseleave', () => setTimeout(() => { if (!a.matches(':hover') && !card.matches(':hover')) fechar(); }, 150));
+    };
+    links.forEach((a) => {
+      a.setAttribute('aria-haspopup', 'dialog');
+      a.addEventListener('click', (e) => { e.preventDefault(); abrir(a); });
+      a.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) abrir(a); });
+      a.addEventListener('mouseleave', () => setTimeout(() => { if (aberto && !aberto.matches(':hover') && !a.matches(':hover')) fechar(); }, 200));
+    });
+    document.addEventListener('click', (e) => { if (aberto && !(e.target as Element).closest('.cartao-diario, [id^="nossa-traj"] + ul a')) fechar(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); });
+  </script>
 </Base>
