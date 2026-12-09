@@ -2,8 +2,8 @@
 title: Quem somos
 nota: uma comunidade de aprendizagem
 intro: A Kaeté é uma associação sem fins lucrativos formada por educadores, famílias e cidadãos que acreditam que o contato com a natureza é um direito de todas as pessoas.
-imagem: /images/ecotrilha-grupo.jpg
-imagem_alt: Grupo de adultos e crianças reunido no alto da serra, com montanhas ao fundo
+imagem: /images/quem-somos.jpg
+imagem_alt: "Educadores e educadoras da Kaeté reunidos e sorrindo num quintal, com a mata ao fundo"
 itens_titulo: Nossos valores
 itens:
   - nome: Responsabilidade
