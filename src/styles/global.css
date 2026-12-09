@@ -25,7 +25,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { overflow-x: hidden; overflow-x: clip; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: var(--texto);
@@ -107,8 +107,8 @@ html { scroll-padding-top: 90px; }
 
 @media (max-width: 960px) {
   .abrir-menu { display: inline-flex; }
-  .menu { position: fixed; inset: 0 0 0 auto; width: min(320px, 86vw); background: var(--creme); box-shadow: -8px 0 30px rgba(43,43,38,.18); padding: 80px 20px 24px; transform: translateX(105%); transition: transform .25s ease; z-index: 40; margin: 0; }
-  .menu.aberto { transform: none; }
+  .menu { position: fixed; inset: 0 0 0 auto; width: min(320px, 86vw); background: var(--creme); box-shadow: -8px 0 30px rgba(43,43,38,.18); padding: 80px 20px 24px; transform: translateX(105%); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s; z-index: 40; margin: 0; }
+  .menu.aberto { transform: none; visibility: visible; transition: transform .25s ease; }
   .menu ul { flex-direction: column; align-items: stretch; gap: 2px; }
   .menu a { font-size: 1.15rem; padding: 12px 16px; }
   .menu .botao { margin: 12px 0 0; text-align: center; }
